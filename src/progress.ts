@@ -36,6 +36,11 @@ function weekNumber(day: string): number {
   return Math.floor((dayNumber(day) + 3) / 7)
 }
 
+/** 0 is Monday, 6 is Sunday. */
+export function weekday(day: string): number {
+  return (dayNumber(day) + 3) % 7
+}
+
 export interface Week {
   picked: number
   goal: number

@@ -1,4 +1,5 @@
 import type { Progress } from './progress'
+import type { ReminderSettings } from './reminders'
 
 export interface Member {
   id: string
@@ -36,7 +37,7 @@ async function call<T>(name: string, args: object): Promise<T> {
   })
   if (response.status === 400) throw new Refusal((await response.json()).message)
   if (!response.ok) throw new Error(`${name} failed with ${response.status}`)
-  return response.json()
+  return (response.status === 204 ? undefined : await response.json()) as T
 }
 
 export const join = (name: string) => call<string>('join_committee', { member_name: name })
@@ -51,3 +52,14 @@ export const sync = (token: string, changes: Progress) =>
     new_picks: changes.picks,
     new_takes: changes.takes,
   })
+
+export const pushPublicKey = () => call<string | null>('push_public_key', {})
+
+export const saveReminders = (
+  token: string,
+  subscription: PushSubscriptionJSON,
+  settings: ReminderSettings & { timezone: string },
+) => call<void>('save_reminders', { member_token: token, subscription, settings })
+
+export const stopReminders = (endpoint: string) =>
+  call<void>('stop_reminders', { device_endpoint: endpoint })

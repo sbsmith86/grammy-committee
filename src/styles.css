@@ -370,6 +370,109 @@ main {
   font-weight: 600;
 }
 
+.bell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -12px -8px 0 -12px;
+}
+
+.countdown .days {
+  margin-right: auto;
+}
+
+/* Reminders */
+
+.notification {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.reminders fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.reminders legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-weight: 700;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 44px));
+  justify-content: space-between;
+  max-width: 400px;
+}
+
+.week button {
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  font-weight: 700;
+  text-align: center;
+}
+
+.week [aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.reminders input {
+  height: 48px;
+  padding: 0 12px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  border-top: 1px solid var(--line);
+}
+
+.track {
+  flex: none;
+  width: 52px;
+  height: 32px;
+  padding: 3px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+}
+
+.track::before {
+  content: '';
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.switch[aria-checked='true'] .track {
+  background: var(--gold);
+}
+
+.switch[aria-checked='true'] .track::before {
+  margin-left: auto;
+}
+
 /* Missions */
 
 .group {
@@ -761,7 +864,7 @@ main {
     padding-block: 16px;
   }
 
-  .countdown svg {
+  .countdown .split > svg {
     width: auto;
     height: 88px;
   }
@@ -862,7 +965,7 @@ main {
     justify-content: space-between;
   }
 
-  .countdown svg {
+  .countdown .split > svg {
     width: 44%;
     height: auto;
   }
@@ -1014,6 +1117,25 @@ main {
 
   .person {
     min-height: 80px;
+  }
+
+  /* Reminders: a sample on the left, the settings on the right. */
+  .reminders {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 8px 8px;
+  }
+
+  .reminders .card {
+    margin: 0;
+  }
+
+  .reminders .notification {
+    margin-top: 16px;
+  }
+
+  .reminders .card .button {
+    margin-top: auto;
   }
 
   .join {

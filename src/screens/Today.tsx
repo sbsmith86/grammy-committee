@@ -24,6 +24,15 @@ export function Today({ membership, today }: { membership: Membership; today: st
             <span>{days === 1 ? 'day' : 'days'} to the Grammys</span>
           </div>
           <Gramophone />
+          <button
+            className="bell"
+            aria-label="Reminders"
+            onClick={() => navigate('/reminders')}
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" className="stroke" aria-hidden="true">
+              <path d="M6 10a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20.5a2.2 2.2 0 0 0 4 0" />
+            </svg>
+          </button>
         </div>
         <div className="dots" role="img" aria-label={`${picked} of ${categories.length} picked`}>
           {categories.map((c, i) => (

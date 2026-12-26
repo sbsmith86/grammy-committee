@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { findCategory, workKey } from './ballot'
 import { TabBar, tabs } from './components'
 import { change, keepSynced, useMembership } from './membership'
+import { resave } from './reminders'
 import { localDay, nextUnheard, type Take } from './progress'
 import { navigate, navigateUp, usePath } from './router'
 import { Ballot } from './screens/Ballot'
@@ -12,6 +13,7 @@ import { Mission } from './screens/Mission'
 import { Missions } from './screens/Missions'
 import { Nominee } from './screens/Nominee'
 import { Pick } from './screens/Pick'
+import { Reminders } from './screens/Reminders'
 import { Today } from './screens/Today'
 
 export function App() {
@@ -21,7 +23,13 @@ export function App() {
   const isTab = tabs.some((t) => t.path === path)
   const [, section, id = '', step, index] = path.split('/')
 
+  const token = membership?.token
+
   useEffect(keepSynced, [])
+  useEffect(() => {
+    // Offline is fine: the last saved settings still stand.
+    if (token) resave(token).catch(() => {})
+  }, [token])
   useEffect(() => {
     if (isTab) lastTab.current = path
   }, [isTab, path])
@@ -40,6 +48,9 @@ export function App() {
     const today = localDay(new Date())
     if (section === 'missions') return <Missions progress={progress} />
     if (section === 'ballot') return <Ballot progress={progress} />
+    if (section === 'reminders') {
+      return <Reminders membership={membership!} onBack={() => navigateUp('/')} />
+    }
     if (section === 'committee') return <Committee membership={membership!} />
 
     const category = section === 'mission' ? findCategory(Number(id)) : undefined

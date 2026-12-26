@@ -25,11 +25,20 @@ The committee lives in the `grammy-committee` project on Supabase, and `.env` po
 
 If the installed app doesn't know you, tap your name on the first screen.
 
+## Reminders
+
+A person turns them on per device, from the bell on Today. On an iPhone that works only in the installed app. They need the built app (`npm run build && npm run preview`), not `npm run dev`.
+
+`netlify/functions/remind.ts` runs on Netlify every 15 minutes and sends what is due. It needs one environment variable there, `SUPABASE_SECRET_KEY`: a secret key from the Supabase project's Settings > API Keys. To run it by hand, open Functions > remind in Netlify and choose Run now.
+
 ## Where things are
 
 - `src/data/ballot.json`: the 27 categories and 152 nominees, transcribed from the paper ballot.
 - `src/data/artists.json`: where each artist is from, how they sound, and a first song to try.
 - `src/progress.ts`: the rules for missions, goals, streaks and ranks.
 - `src/membership.ts`: who you are on this device, and syncing with the committee.
+- `src/reminder.ts`: which reminder goes out on a day, and what it says.
+- `src/reminders.ts`: this device's reminder settings and push subscription.
+- `public/push.js`: shows a reminder when it arrives.
 - `supabase/migrations/`: the database, including who may see which votes.
 - `src/screens/`: one file per screen.

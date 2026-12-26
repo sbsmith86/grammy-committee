@@ -12,7 +12,10 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['apple-touch-icon.png', 'icon.svg'],
-      workbox: { globPatterns: ['**/*.{js,css,html}', '**/sofia-sans-latin-*.woff2'] },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html}', '**/sofia-sans-latin-*.woff2'],
+        importScripts: ['push.js'],
+      },
       manifest: {
         name: 'The Grammy Committee',
         short_name: 'Grammys',
