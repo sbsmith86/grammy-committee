@@ -10,9 +10,11 @@ export const tabs = [
 
 export const takeNames: Record<Take, string> = { no: 'Pass', maybe: 'Maybe', love: 'Love' }
 
-export function TabBar({ path }: { path: string }) {
+/** Along the bottom of tab screens on a phone; across the top of every screen on a desktop. */
+export function TabBar({ path, isTab }: { path: string; isTab: boolean }) {
   return (
-    <nav className="tabs">
+    <nav className={isTab ? 'tabs' : 'tabs desktop-only'}>
+      <strong className="brand desktop-only">The Grammy Committee</strong>
       {tabs.map((t) => (
         <button
           key={t.path}

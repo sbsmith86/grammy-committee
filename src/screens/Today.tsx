@@ -12,7 +12,7 @@ export function Today({ progress, today }: { progress: Progress; today: string }
   const heard = next ? heardCount(progress, next) : 0
 
   return (
-    <div className="screen">
+    <div className="screen panels">
       <header className="card ink countdown">
         <div className="split">
           <div className="days">

@@ -86,7 +86,7 @@ small {
 .app {
   display: flex;
   flex-direction: column;
-  max-width: 480px;
+  max-width: 640px;
   min-height: 100dvh;
   margin: 0 auto;
 }
@@ -296,6 +296,7 @@ main {
 .tabs {
   position: sticky;
   bottom: 0;
+  order: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   padding: 0 8px var(--safe-bottom);
@@ -555,4 +556,273 @@ main {
   font-size: 72px;
   font-weight: 800;
   line-height: 0.95;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background: var(--gold-pale);
+  }
+
+  .button:not(:disabled):hover,
+  .play:hover span,
+  .takes button:hover {
+    filter: brightness(0.94);
+  }
+
+  .takes button:not([aria-pressed='true']):hover {
+    background: var(--gold-pale);
+  }
+}
+
+@media (max-width: 899px) {
+  .desktop-only {
+    display: none;
+  }
+}
+
+/* Desktop: tabs across the top, and screens laid out side by side. */
+@media (min-width: 900px) {
+  :root {
+    --gutter: 40px;
+  }
+
+  .app {
+    max-width: none;
+  }
+
+  h1 {
+    font-size: clamp(36px, 4.4vw, 56px);
+  }
+
+  .button {
+    max-width: 400px;
+  }
+
+  .card {
+    padding: 40px;
+  }
+
+  .tabs {
+    top: 0;
+    bottom: auto;
+    z-index: 1;
+    order: 0;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 0 var(--gutter);
+    border: 0;
+  }
+
+  .brand {
+    margin-right: auto;
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .tabs button {
+    height: 72px;
+    border-top: 0;
+    border-bottom: 5px solid transparent;
+    padding-top: 5px;
+    font-size: 17px;
+  }
+
+  .title.large {
+    font-size: clamp(56px, 7vw, 104px);
+  }
+
+  .title.medium {
+    font-size: clamp(44px, 5vw, 80px);
+  }
+
+  .title.small {
+    font-size: clamp(40px, 4.8vw, 60px);
+  }
+
+  .subtitle {
+    font-size: 26px;
+  }
+
+  /* Today and Nominee: two panels that fill the window. */
+  .panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 0 8px 8px;
+  }
+
+  .panels .card {
+    margin: 0;
+  }
+
+  .panels .body {
+    padding: 40px;
+    border-radius: 20px;
+    background: var(--gold-light);
+  }
+
+  .countdown {
+    justify-content: space-between;
+  }
+
+  .countdown svg {
+    width: 44%;
+    height: auto;
+  }
+
+  .days strong {
+    font-size: clamp(150px, 17vw, 280px);
+  }
+
+  .days {
+    gap: 24px;
+  }
+
+  .days span {
+    font-size: 24px;
+  }
+
+  .stat span {
+    font-size: 16px;
+  }
+
+  .stat strong {
+    font-size: 28px;
+  }
+
+  .panels .card .button {
+    margin-top: auto;
+  }
+
+  .details {
+    padding: 32px 0 16px;
+    font-size: 18px;
+  }
+
+  /* Missions and Ballot: lists flow into columns. */
+  .screen.body {
+    padding-top: 32px;
+  }
+
+  .groups {
+    display: block;
+    columns: 3 300px;
+    column-gap: 40px;
+  }
+
+  .groups section {
+    break-inside: avoid;
+    margin-bottom: 32px;
+  }
+
+  .ballot-rows {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    padding: 16px 16px 40px;
+  }
+
+  .ballot-rows .row {
+    min-height: 76px;
+  }
+
+  /* Mission: the brief and the pick button stay put beside the nominees. */
+  .mission {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 24px;
+    align-items: start;
+  }
+
+  .mission ul {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    padding-bottom: 40px;
+  }
+
+  .mission .card {
+    margin-top: 0;
+  }
+
+  .mission .dock {
+    position: static;
+    padding: 24px 8px;
+  }
+
+  .mission .button {
+    max-width: none;
+  }
+
+  .nominee-row .row {
+    min-height: 76px;
+  }
+
+  /* Pick: the paper ballot, centered. */
+  .pick {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .pick .dock {
+    margin-top: 0;
+  }
+
+  .pick .button {
+    max-width: none;
+  }
+
+  /* Done: the result on the left, the medal on the right. */
+  .done {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    grid-template-rows: 1fr auto auto;
+    gap: 40px;
+    margin: 0 8px 8px;
+    padding: 48px 40px;
+    border-radius: 20px;
+  }
+
+  .done .medal {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    align-self: center;
+    justify-self: center;
+  }
+
+  .done .split {
+    justify-content: flex-start;
+    gap: clamp(20px, 4vw, 48px);
+  }
+
+  .done .bottom .split {
+    gap: 16px;
+  }
+
+  .medal div {
+    width: clamp(200px, 23vw, 280px);
+    height: clamp(200px, 23vw, 280px);
+    font-size: 24px;
+  }
+
+  .medal strong {
+    font-size: 112px;
+  }
+
+  .done .stat {
+    white-space: nowrap;
+  }
 }

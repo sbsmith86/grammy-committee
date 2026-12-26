@@ -16,7 +16,7 @@ export function Mission({ category, progress, onBack }: Props) {
   const verb = category.kind === 'video' ? 'Watch' : 'Listen to'
 
   return (
-    <div className="screen">
+    <div className="screen mission">
       <header className="card gold-light">
         <div className="split">
           <BackButton onClick={onBack} />
@@ -53,7 +53,13 @@ export function Mission({ category, progress, onBack }: Props) {
                   <small>{sub}</small>
                 </span>
                 <span className={`tag ${take ?? 'new'}`}>{take ? takeNames[take] : 'New'}</span>
-                <svg width="10" height="16" viewBox="0 0 10 16" className="stroke" aria-hidden="true">
+                <svg
+                  width="10"
+                  height="16"
+                  viewBox="0 0 10 16"
+                  className="stroke"
+                  aria-hidden="true"
+                >
                   <path d="M2 2l6 6-6 6" />
                 </svg>
               </button>

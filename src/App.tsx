@@ -25,8 +25,8 @@ export function App() {
 
   return (
     <div className="app">
+      <TabBar path={path} isTab={isTab} />
       <main>{screen()}</main>
-      {isTab && <TabBar path={path} />}
     </div>
   )
 

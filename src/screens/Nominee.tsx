@@ -24,7 +24,7 @@ export function Nominee({ category, index, take, onBack, onTake }: Props) {
   ].filter(([, value]) => value)
 
   return (
-    <div className="screen">
+    <div className="screen panels">
       <header className="card ink">
         <div className="split">
           <BackButton onClick={onBack} />
@@ -34,27 +34,34 @@ export function Nominee({ category, index, take, onBack, onTake }: Props) {
         </div>
         <h1 className={`title ${titleSize(main)}`}>{main}</h1>
         {sub && <p className="subtitle">{sub}</p>}
-        <a className="button gold" href={listenUrl(category, nominee)} target="_blank" rel="noopener">
+        <a
+          className="button gold"
+          href={listenUrl(category, nominee)}
+          target="_blank"
+          rel="noopener"
+        >
           <PlayIcon size={16} />
           {category.kind === 'video' ? 'Watch' : 'Listen'}
         </a>
       </header>
-      <dl className="facts">
-        {facts.map(([name, value]) => (
-          <div key={name as string}>
-            <dt>{name}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <div className="takes">
-        <strong>Your take</strong>
-        <div>
-          {(Object.keys(takeNames) as Take[]).map((t) => (
-            <button key={t} aria-pressed={t === take} onClick={() => onTake(t)}>
-              {takeNames[t]}
-            </button>
+      <div className="fill details">
+        <dl className="facts">
+          {facts.map(([name, value]) => (
+            <div key={name as string}>
+              <dt>{name}</dt>
+              <dd>{value}</dd>
+            </div>
           ))}
+        </dl>
+        <div className="takes">
+          <strong>Your take</strong>
+          <div>
+            {(Object.keys(takeNames) as Take[]).map((t) => (
+              <button key={t} aria-pressed={t === take} onClick={() => onTake(t)}>
+                {takeNames[t]}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </div>

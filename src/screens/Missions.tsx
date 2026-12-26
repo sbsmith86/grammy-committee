@@ -12,28 +12,30 @@ export function Missions({ progress }: { progress: Progress }) {
           {Object.keys(progress.picks).length} of {categories.length}
         </strong>
       </div>
-      {groups.map((group) => (
-        <section key={group.name}>
-          <h2 className="group">
-            <span>{group.name}</span>
-            <span>
-              {group.numbers.filter((n) => progress.picks[n]).length} of {group.numbers.length}
-            </span>
-          </h2>
-          {group.numbers.map((number) => {
-            const category = findCategory(number)!
-            return (
-              <button key={number} className="row" onClick={() => navigate(`/mission/${number}`)}>
-                <Bubble filled={!!progress.picks[number]} />
-                <span className="row-text">
-                  <strong>{category.name}</strong>
-                  <small>{status(category, progress)}</small>
-                </span>
-              </button>
-            )
-          })}
-        </section>
-      ))}
+      <div className="groups">
+        {groups.map((group) => (
+          <section key={group.name}>
+            <h2 className="group">
+              <span>{group.name}</span>
+              <span>
+                {group.numbers.filter((n) => progress.picks[n]).length} of {group.numbers.length}
+              </span>
+            </h2>
+            {group.numbers.map((number) => {
+              const category = findCategory(number)!
+              return (
+                <button key={number} className="row" onClick={() => navigate(`/mission/${number}`)}>
+                  <Bubble filled={!!progress.picks[number]} />
+                  <span className="row-text">
+                    <strong>{category.name}</strong>
+                    <small>{status(category, progress)}</small>
+                  </span>
+                </button>
+              )
+            })}
+          </section>
+        ))}
+      </div>
     </div>
   )
 }

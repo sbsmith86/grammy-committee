@@ -34,7 +34,9 @@ export function Done({ category, progress, today }: Props) {
           {week.picked} of {week.goal}
         </Stat>
         <Stat label="Rank">{name}</Stat>
-        <Stat label="Next rank">{nextRank ? `${nextRank.toGo} to ${nextRank.name}` : 'Top rank'}</Stat>
+        <Stat label="Next rank">
+          {nextRank ? `${nextRank.toGo} to ${nextRank.name}` : 'Top rank'}
+        </Stat>
       </div>
       <div className="bottom">
         {next ? (

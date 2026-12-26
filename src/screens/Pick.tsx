@@ -14,7 +14,7 @@ export function Pick({ category, progress, onBack, onPick }: Props) {
   const [chosen, setChosen] = useState(progress.picks[category.number]?.nominee)
 
   return (
-    <div className="screen">
+    <div className="screen pick">
       <div className="top">
         <BackButton onClick={onBack} />
       </div>
@@ -24,7 +24,12 @@ export function Pick({ category, progress, onBack, onPick }: Props) {
           const { main, sub } = labels(nominee)
           const take = progress.takes[workKey(category, nominee)]
           return (
-            <button key={i} className="row" aria-pressed={i === chosen} onClick={() => setChosen(i)}>
+            <button
+              key={i}
+              className="row"
+              aria-pressed={i === chosen}
+              onClick={() => setChosen(i)}
+            >
               <Bubble filled={i === chosen} />
               <span className="row-text">
                 <strong>{main}</strong>
