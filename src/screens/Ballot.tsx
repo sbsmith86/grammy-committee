@@ -24,7 +24,7 @@ export function Ballot({ progress }: { progress: Progress }) {
             <button
               key={category.number}
               className="row wide"
-              onClick={() => navigate(pick ? `${mission}/pick` : mission)}
+              onClick={() => navigate(pick ? `${mission}/done` : mission)}
             >
               <Bubble filled={!!pick} />
               <span className="row-text">
@@ -33,7 +33,7 @@ export function Ballot({ progress }: { progress: Progress }) {
                   {nominee ? [nominee.main, nominee.sub].filter(Boolean).join(', ') : 'No pick yet'}
                 </strong>
               </span>
-              <strong className="note">{pick ? 'Change' : 'Start'}</strong>
+              <strong className="note">{pick ? 'Votes' : 'Start'}</strong>
             </button>
           )
         })}

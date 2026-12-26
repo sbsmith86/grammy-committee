@@ -1,15 +1,19 @@
 import { artistInfo, labels, listenUrl, workKey, type Category } from '../ballot'
-import { BackButton, PlayIcon, takeNames } from '../components'
-import { heardCount, type Progress } from '../progress'
+import { BackButton, PlayIcon, takeNames, Voters } from '../components'
+import type { Membership } from '../membership'
+import { people } from '../people'
+import { heardCount } from '../progress'
 import { navigate } from '../router'
 
 interface Props {
   category: Category
-  progress: Progress
+  membership: Membership
   onBack: () => void
 }
 
-export function Mission({ category, progress, onBack }: Props) {
+export function Mission({ category, membership, onBack }: Props) {
+  const { progress } = membership
+  const everyone = people(membership)
   const heard = heardCount(progress, category)
   const total = category.nominees.length
   const picked = progress.picks[category.number]
@@ -26,6 +30,7 @@ export function Mission({ category, progress, onBack }: Props) {
         </div>
         <h1>{category.name}</h1>
         <p>{category.description}</p>
+        {everyone.length > 0 && <Voters people={everyone} category={category} />}
       </header>
       <ul className="fill">
         {category.nominees.map((nominee, i) => {

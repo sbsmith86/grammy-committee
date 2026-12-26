@@ -50,7 +50,10 @@ describe('missions', () => {
     for (let c = nextMission(progress); c; c = nextMission(progress)) {
       order.push(c.kind)
       progress = {
-        takes: { ...progress.takes, ...Object.fromEntries(c.nominees.map((n) => [workKey(c, n), 'maybe'])) },
+        takes: {
+          ...progress.takes,
+          ...Object.fromEntries(c.nominees.map((n) => [workKey(c, n), 'maybe'])),
+        },
         picks: { ...progress.picks, [c.number]: { nominee: 0, day: '2027-01-01' } },
       }
     }

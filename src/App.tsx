@@ -1,27 +1,38 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { findCategory, workKey } from './ballot'
 import { TabBar, tabs } from './components'
-import { localDay, nextUnheard, type Progress, type Take } from './progress'
+import { become, change, keepSynced, useMembership } from './membership'
+import { localDay, nextUnheard, type Take } from './progress'
 import { navigate, navigateUp, usePath } from './router'
 import { Ballot } from './screens/Ballot'
+import { Committee } from './screens/Committee'
 import { Done } from './screens/Done'
+import { Join } from './screens/Join'
 import { Mission } from './screens/Mission'
 import { Missions } from './screens/Missions'
 import { Nominee } from './screens/Nominee'
 import { Pick } from './screens/Pick'
 import { Today } from './screens/Today'
-import { load, save } from './storage'
 
 export function App() {
-  const [progress, setProgress] = useState(load)
+  const membership = useMembership()
   const path = usePath()
   const lastTab = useRef('/')
   const isTab = tabs.some((t) => t.path === path)
+  const [, section, id = '', step, index] = path.split('/')
 
-  useEffect(() => save(progress), [progress])
+  useEffect(keepSynced, [])
   useEffect(() => {
     if (isTab) lastTab.current = path
   }, [isTab, path])
+  useEffect(() => {
+    if (section === 'me') become(id)
+    // Both kinds of link have done their job once you are a member.
+    if (section === 'me' || (section === 'join' && membership)) navigate('/', { replace: true })
+  }, [section, id, membership])
+
+  if (!membership) return <Join key={id} invite={section === 'join' ? id : undefined} />
+  const { progress } = membership
 
   return (
     <div className="app">
@@ -31,12 +42,13 @@ export function App() {
   )
 
   function screen() {
-    const [, section, number, step, index] = path.split('/')
+    const today = localDay(new Date())
     if (section === 'missions') return <Missions progress={progress} />
     if (section === 'ballot') return <Ballot progress={progress} />
+    if (section === 'committee') return <Committee membership={membership!} />
 
-    const category = section === 'mission' ? findCategory(Number(number)) : undefined
-    if (!category) return <Today progress={progress} today={localDay(new Date())} />
+    const category = section === 'mission' ? findCategory(Number(id)) : undefined
+    if (!category) return <Today membership={membership!} today={today} />
 
     const mission = `/mission/${category.number}`
     const pick = progress.picks[category.number]
@@ -50,11 +62,9 @@ export function App() {
           take={progress.takes[workKey(category, nominee)]}
           onBack={() => navigateUp(mission)}
           onTake={(take: Take) => {
-            const updated: Progress = {
-              ...progress,
-              takes: { ...progress.takes, [workKey(category, nominee)]: take },
-            }
-            setProgress(updated)
+            const takes = { [workKey(category, nominee)]: take }
+            change({ takes })
+            const updated = { ...progress, takes: { ...progress.takes, ...takes } }
             const next = nextUnheard(updated, category, Number(index) + 1)
             if (next === undefined) navigateUp(mission)
             else navigate(`${mission}/nominee/${next}`, { replace: true })
@@ -67,24 +77,31 @@ export function App() {
         <Pick
           category={category}
           progress={progress}
-          onBack={() => navigateUp(lastTab.current === '/ballot' ? '/ballot' : mission)}
+          onBack={() => navigateUp(pick ? `${mission}/done` : mission)}
           onPick={(chosen) => {
-            const day = pick?.day ?? localDay(new Date())
-            setProgress({
-              ...progress,
-              picks: { ...progress.picks, [category.number]: { nominee: chosen, day } },
-            })
-            if (pick) navigateUp('/ballot')
+            change({ picks: { [category.number]: { nominee: chosen, day: pick?.day ?? today } } })
+            if (pick) navigateUp(`${mission}/done`)
             else navigate(`${mission}/done`, { replace: true })
           }}
         />
       )
     }
     if (step === 'done' && pick) {
-      return <Done category={category} progress={progress} today={localDay(new Date())} />
+      return (
+        <Done
+          category={category}
+          membership={membership!}
+          today={today}
+          onBack={() => navigateUp(lastTab.current)}
+        />
+      )
     }
     return (
-      <Mission category={category} progress={progress} onBack={() => navigateUp(lastTab.current)} />
+      <Mission
+        category={category}
+        membership={membership!}
+        onBack={() => navigateUp(lastTab.current)}
+      />
     )
   }
 }

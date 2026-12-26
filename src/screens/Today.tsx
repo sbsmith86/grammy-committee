@@ -1,9 +1,13 @@
 import { categories } from '../ballot'
-import { GoButton, Gramophone, Stat } from '../components'
-import { daysToShow, heardCount, nextMission, streak, thisWeek, type Progress } from '../progress'
+import { GoButton, Gramophone, Stat, Voters } from '../components'
+import type { Membership } from '../membership'
+import { people } from '../people'
+import { daysToShow, heardCount, nextMission, streak, thisWeek } from '../progress'
 import { navigate } from '../router'
 
-export function Today({ progress, today }: { progress: Progress; today: string }) {
+export function Today({ membership, today }: { membership: Membership; today: string }) {
+  const { progress } = membership
+  const everyone = people(membership)
   const picked = Object.keys(progress.picks).length
   const days = daysToShow(today)
   const week = thisWeek(progress, today)
@@ -49,6 +53,11 @@ export function Today({ progress, today }: { progress: Progress; today: string }
             <Stat label="Already heard">{heard}</Stat>
             <Stat label="New to you">{next.nominees.length - heard}</Stat>
           </div>
+          {everyone.length > 0 && (
+            <button className="voters" onClick={() => navigate('/committee')}>
+              <Voters people={everyone} category={next} />
+            </button>
+          )}
           <div className="bottom">
             <GoButton onClick={() => navigate(`/mission/${next.number}`)}>Start mission</GoButton>
           </div>

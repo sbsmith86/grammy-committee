@@ -23,9 +23,15 @@ export function Missions({ progress }: { progress: Progress }) {
             </h2>
             {group.numbers.map((number) => {
               const category = findCategory(number)!
+              const mission = `/mission/${number}`
+              const picked = !!progress.picks[number]
               return (
-                <button key={number} className="row" onClick={() => navigate(`/mission/${number}`)}>
-                  <Bubble filled={!!progress.picks[number]} />
+                <button
+                  key={number}
+                  className="row"
+                  onClick={() => navigate(picked ? `${mission}/done` : mission)}
+                >
+                  <Bubble filled={picked} />
                   <span className="row-text">
                     <strong>{category.name}</strong>
                     <small>{status(category, progress)}</small>
