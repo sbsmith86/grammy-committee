@@ -23,7 +23,7 @@ The committee lives in the `grammy-committee` project on Supabase, and `.env` po
 - iPhone: open the site in Safari, then Share, Add to Home Screen.
 - Android: open the site in Chrome, then menu, Add to Home screen.
 
-If the installed app doesn't know you, copy your personal link from the Committee tab in the browser, then choose "I have a personal link" in the app.
+If the installed app doesn't know you, tap your name on the first screen.
 
 ## Where things are
 

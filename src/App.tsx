@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { findCategory, workKey } from './ballot'
 import { TabBar, tabs } from './components'
-import { become, change, keepSynced, useMembership } from './membership'
+import { change, keepSynced, useMembership } from './membership'
 import { localDay, nextUnheard, type Take } from './progress'
 import { navigate, navigateUp, usePath } from './router'
 import { Ballot } from './screens/Ballot'
@@ -25,11 +25,6 @@ export function App() {
   useEffect(() => {
     if (isTab) lastTab.current = path
   }, [isTab, path])
-  useEffect(() => {
-    if (section !== 'me') return
-    become(id)
-    navigate('/', { replace: true })
-  }, [section, id])
 
   if (!membership) return <Join />
   const { progress } = membership

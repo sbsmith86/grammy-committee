@@ -1,45 +1,44 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { join, memberNames, Refusal } from '../api'
+import { comeBack, join, memberNames, Refusal } from '../api'
 import { categories } from '../ballot'
-import { Faces, GoButton, Gramophone } from '../components'
+import { Face, GoButton, Gramophone } from '../components'
 import { become } from '../membership'
 import { navigate } from '../router'
 
-const problems: Record<string, string> = {
-  name_taken: 'Someone here already has that name. If it was you, open your personal link instead.',
-  offline: 'Can’t reach the committee. Check your connection and try again.',
-}
-
-/** The first screen: join with a name, or pick up where you left off with your personal link. */
+/** The first screen: tap your name if you're in, or join with a new one. */
 export function Join() {
   const [members, setMembers] = useState<string[]>([])
   const [name, setName] = useState('')
-  const [link, setLink] = useState<string>()
   const [problem, setProblem] = useState<string>()
   const [busy, setBusy] = useState(false)
 
+  const offline = () => setProblem('Can’t reach the committee. Check your connection and try again.')
+  const loadMembers = () => memberNames().then(setMembers, offline)
+
   useEffect(() => {
-    memberNames().then(setMembers, () => setProblem(problems.offline))
+    void loadMembers()
   }, [])
 
-  async function submitName(event: FormEvent) {
-    event.preventDefault()
+  async function enter(token: Promise<string>) {
     setBusy(true)
     setProblem(undefined)
     try {
-      become(await join(name))
+      become(await token)
       navigate('/', { replace: true })
     } catch (error) {
-      setProblem((error instanceof Refusal && problems[error.message]) || problems.offline)
+      if (error instanceof Refusal && error.message === 'name_taken') {
+        await loadMembers()
+        setProblem(`${name.trim()} is already in. If that’s you, tap your name above.`)
+      } else {
+        offline()
+      }
       setBusy(false)
     }
   }
 
-  function openLink(event: FormEvent) {
+  function submit(event: FormEvent) {
     event.preventDefault()
-    const path = link?.match(/#(\/me\/[\w-]+)/)?.[1]
-    if (path) navigate(path, { replace: true })
-    else setProblem('That isn’t a personal link.')
+    void enter(join(name))
   }
 
   return (
@@ -50,51 +49,40 @@ export function Join() {
           The Grammy <em>Committee</em>
         </h1>
         <p>{categories.length} categories, one pick each</p>
-        {members.length > 0 && (
-          <div className="split">
-            <Faces people={members.map((m) => ({ id: m, name: m }))} />
-            <strong>{members.length} already in</strong>
-          </div>
-        )}
       </div>
       <div className="bottom">
-        {link === undefined ? (
-          <form onSubmit={submitName}>
-            <label htmlFor="name">Your name</label>
-            <input
-              id="name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={20}
-              autoComplete="given-name"
-              required
-              pattern=".*\S.*"
-            />
-            <GoButton disabled={busy}>Join</GoButton>
-          </form>
-        ) : (
-          <form onSubmit={openLink}>
-            <label htmlFor="link">Your personal link</label>
-            <input
-              id="link"
-              type="url"
-              value={link}
-              onChange={(e) => setLink(e.target.value)}
-              required
-            />
-            <GoButton>Open</GoButton>
-          </form>
+        {members.length > 0 && (
+          <section aria-labelledby="already-in">
+            <h2 id="already-in">Already in? Tap your name</h2>
+            <div className="names">
+              {members.map((member) => (
+                <button
+                  key={member}
+                  aria-label={member}
+                  disabled={busy}
+                  onClick={() => void enter(comeBack(member))}
+                >
+                  <Face person={{ id: member, name: member }} />
+                  {member}
+                </button>
+              ))}
+            </div>
+          </section>
         )}
         {problem && <p role="alert">{problem}</p>}
-        <button
-          className="button plain"
-          onClick={() => {
-            setProblem(undefined)
-            setLink(link === undefined ? '' : undefined)
-          }}
-        >
-          {link === undefined ? 'I have a personal link' : 'Join with a name'}
-        </button>
+        <form onSubmit={submit}>
+          <label htmlFor="name">{members.length > 0 ? 'New here? Add your name' : 'Your name'}</label>
+          <input
+            id="name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            maxLength={20}
+            autoComplete="given-name"
+            required
+            pattern=".*\S.*"
+          />
+          <GoButton disabled={busy}>Join</GoButton>
+        </form>
       </div>
     </main>
   )

@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { categories } from '../ballot'
 import { Face, Stat } from '../components'
-import type { Membership } from '../membership'
+import { leave, type Membership } from '../membership'
 import { people } from '../people'
 
 export function Committee({ membership }: { membership: Membership }) {
-  const { token, offline } = membership
-  const app = location.href.split('#')[0]!
+  const { offline } = membership
   const everyone = people(membership).sort((a, b) => b.voted.length - a.voted.length)
+  const me = everyone.find((p) => p.isMe)
 
   return (
     <div className="screen committee">
@@ -21,7 +21,7 @@ export function Committee({ membership }: { membership: Membership }) {
           </Stat>
         </div>
         {offline && <p role="status">Offline. This is the last update.</p>}
-        <CopyButton className="button gold" link={app}>
+        <CopyButton className="button gold" link={location.href.split('#')[0]!}>
           Copy invite link
         </CopyButton>
       </header>
@@ -43,12 +43,11 @@ export function Committee({ membership }: { membership: Membership }) {
           </li>
         ))}
       </ul>
-      <div className="personal">
-        <CopyButton className="button outline" link={`${app}#/me/${token}`}>
-          Copy my personal link
-        </CopyButton>
-        <p>Opens your ballot on another device. Anyone who has it can vote as you.</p>
-      </div>
+      {!offline && me && (
+        <button className="button plain" onClick={leave}>
+          Not {me.name}? Switch
+        </button>
+      )}
     </div>
   )
 }
