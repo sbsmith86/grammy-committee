@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { categories } from '../ballot'
 import { Face, Stat } from '../components'
 import { leave, type Membership } from '../membership'
+import organizer from '../organizer.webp'
 import { people } from '../people'
 
 export function Committee({ membership }: { membership: Membership }) {
@@ -19,6 +20,10 @@ export function Committee({ membership }: { membership: Membership }) {
           <Stat label="Finished">
             {everyone.filter((p) => p.voted.length === categories.length).length}
           </Stat>
+        </div>
+        <div className="organizer">
+          <img src={organizer} alt="" width="720" height="720" />
+          <Stat label="Organizer">@mrpbush</Stat>
         </div>
         {offline && <p role="status">Offline. This is the last update.</p>}
         <CopyButton className="button gold" link={location.href.split('#')[0]!}>

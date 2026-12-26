@@ -13,7 +13,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['apple-touch-icon.png', 'icon.svg'],
       workbox: {
-        globPatterns: ['**/*.{js,css,html}', '**/sofia-sans-latin-*.woff2'],
+        globPatterns: ['**/*.{js,css,html,webp}', '**/sofia-sans-latin-*.woff2'],
         importScripts: ['push.js'],
       },
       manifest: {

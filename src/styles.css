@@ -728,6 +728,17 @@ main {
   margin-top: 6px;
 }
 
+.organizer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.organizer img {
+  width: 112px;
+  height: auto;
+}
+
 /* Join */
 
 .join {
@@ -1113,6 +1124,19 @@ main {
 
   .committee .card .button {
     margin-top: auto;
+  }
+
+  .organizer {
+    gap: 32px;
+    margin-block: auto;
+  }
+
+  .organizer img {
+    width: min(50%, 280px);
+  }
+
+  .committee .organizer ~ .button {
+    margin-top: 0;
   }
 
   .person {
