@@ -383,13 +383,13 @@ main {
 .nominee-row {
   display: flex;
   align-items: center;
-  padding: 0 var(--gutter) 0 18px;
+  padding-left: 18px;
   border-bottom: 1px solid var(--line);
 }
 
 .nominee-row .row {
   gap: 8px;
-  padding-right: 0;
+  padding-right: var(--gutter);
   border: 0;
 }
 
@@ -570,8 +570,13 @@ main {
 }
 
 @media (hover: hover) {
-  .row:hover {
+  .row:hover,
+  .nominee-row:hover {
     background: var(--gold-pale);
+  }
+
+  .nominee-row:hover .tag:not(.love, .new) {
+    background: #fff;
   }
 
   .button:not(:disabled):hover,
