@@ -6,14 +6,6 @@ It is a web app you install from the browser. It works offline and catches up wh
 
 ## Run it
 
-The committee lives in a Supabase project. To set one up:
-
-1. Create a project at [supabase.com](https://supabase.com/dashboard).
-2. Open its SQL Editor, paste in `supabase/migrations/20261226000000_committee.sql`, and run it.
-3. Copy `.env.example` to `.env.local` and fill in the project URL and publishable key.
-
-Then:
-
 ```sh
 npm install
 npm run dev      # local server with live reload
@@ -21,6 +13,8 @@ npm test         # the rules, and the database running in memory
 npm run build    # type check, then static site in dist/
 npm run preview  # serve dist/, with the service worker on
 ```
+
+The committee lives in the `grammy-committee` project on Supabase, and `.env` points the app at it. That is the real one: anything you do in `npm run dev` counts. To use a project of your own, run the SQL file in `supabase/migrations/` in it and put its URL and publishable key in `.env.local`.
 
 ## Install it on a phone
 
