@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import * as api from './api'
 import type { Pick, Progress, Take } from './progress'
+import { turnOff } from './reminders'
 
 // Your place in a committee, kept on the device so the app works offline.
 // Changes apply here first, wait in `unsent`, and go up on the next sync.
@@ -63,6 +64,8 @@ export function become(token: string): void {
 
 /** Forgets who you are on this device. Your ballot stays with the committee. */
 export function leave(): void {
+  // If this fails, the sender drops the device when its next push bounces.
+  turnOff().catch(() => {})
   document.cookie = 'member=; max-age=0; path=/; samesite=strict; secure'
   set(undefined)
 }
