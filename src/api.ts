@@ -16,7 +16,6 @@ export interface Vote {
 
 export interface Committee {
   me: string
-  invite: string
   members: Member[]
   votes: Vote[]
 }
@@ -40,14 +39,9 @@ async function call<T>(name: string, args: object): Promise<T> {
   return response.json()
 }
 
-export const createCommittee = (name: string) =>
-  call<string>('create_committee', { member_name: name })
+export const join = (name: string) => call<string>('join_committee', { member_name: name })
 
-export const joinCommittee = (invite: string, name: string) =>
-  call<string>('join_committee', { invite_code: invite, member_name: name })
-
-export const previewCommittee = (invite: string) =>
-  call<string[]>('preview_committee', { invite_code: invite })
+export const memberNames = () => call<string[]>('member_names', {})
 
 export const sync = (token: string, changes: Progress) =>
   call<CommitteeReply>('sync', {

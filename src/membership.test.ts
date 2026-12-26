@@ -12,7 +12,6 @@ const day = '2026-12-26'
 const progress = (nominee: number): Progress => ({ picks: { 1: { nominee, day } }, takes: {} })
 const reply = (saved: Progress): CommitteeReply => ({
   me: 'shae',
-  invite: 'abc',
   members: [
     { id: 'shae', name: 'Shae', voted: [1] },
     { id: 'alex', name: 'Alex', voted: [1] },

@@ -5,7 +5,8 @@ import type { Membership } from '../membership'
 import { people } from '../people'
 
 export function Committee({ membership }: { membership: Membership }) {
-  const { committee, token, offline } = membership
+  const { token, offline } = membership
+  const app = location.href.split('#')[0]!
   const everyone = people(membership).sort((a, b) => b.voted.length - a.voted.length)
 
   return (
@@ -20,11 +21,9 @@ export function Committee({ membership }: { membership: Membership }) {
           </Stat>
         </div>
         {offline && <p role="status">Offline. This is the last update.</p>}
-        {committee && (
-          <CopyButton className="button gold" path={`/join/${committee.invite}`}>
-            Copy invite link
-          </CopyButton>
-        )}
+        <CopyButton className="button gold" link={app}>
+          Copy invite link
+        </CopyButton>
       </header>
       <ul>
         {everyone.map((person) => (
@@ -45,7 +44,7 @@ export function Committee({ membership }: { membership: Membership }) {
         ))}
       </ul>
       <div className="personal">
-        <CopyButton className="button outline" path={`/me/${token}`}>
+        <CopyButton className="button outline" link={`${app}#/me/${token}`}>
           Copy my personal link
         </CopyButton>
         <p>Opens your ballot on another device. Anyone who has it can vote as you.</p>
@@ -54,13 +53,13 @@ export function Committee({ membership }: { membership: Membership }) {
   )
 }
 
-function CopyButton(props: { className: string; path: string; children: string }) {
+function CopyButton(props: { className: string; link: string; children: string }) {
   const [copied, setCopied] = useState(false)
   return (
     <button
       className={props.className}
       onClick={async () => {
-        await navigator.clipboard.writeText(`${location.href.split('#')[0]}#${props.path}`)
+        await navigator.clipboard.writeText(props.link)
         setCopied(true)
         setTimeout(() => setCopied(false), 2000)
       }}

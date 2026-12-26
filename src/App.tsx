@@ -26,12 +26,12 @@ export function App() {
     if (isTab) lastTab.current = path
   }, [isTab, path])
   useEffect(() => {
-    if (section === 'me') become(id)
-    // Both kinds of link have done their job once you are a member.
-    if (section === 'me' || (section === 'join' && membership)) navigate('/', { replace: true })
-  }, [section, id, membership])
+    if (section !== 'me') return
+    become(id)
+    navigate('/', { replace: true })
+  }, [section, id])
 
-  if (!membership) return <Join key={id} invite={section === 'join' ? id : undefined} />
+  if (!membership) return <Join />
   const { progress } = membership
 
   return (
