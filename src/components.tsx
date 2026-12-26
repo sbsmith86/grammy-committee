@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import type { Category } from './ballot'
+import type { Person } from './people'
 import type { Take } from './progress'
 import { navigate } from './router'
 
@@ -6,6 +8,7 @@ export const tabs = [
   { path: '/', name: 'Today' },
   { path: '/missions', name: 'Missions' },
   { path: '/ballot', name: 'Ballot' },
+  { path: '/committee', name: 'Committee' },
 ]
 
 export const takeNames: Record<Take, string> = { no: 'Pass', maybe: 'Maybe', love: 'Love' }
@@ -48,9 +51,10 @@ export function BackButton({ onClick }: { onClick: () => void }) {
 }
 
 /** The main action on a screen: a gold pill with an arrow in a white circle. */
-export function GoButton({ children, onClick }: { children: ReactNode; onClick: () => void }) {
+export function GoButton(props: { children: ReactNode; onClick?: () => void; disabled?: boolean }) {
+  const { children, onClick, disabled } = props
   return (
-    <button className="button gold" onClick={onClick}>
+    <button className="button gold" onClick={onClick} disabled={disabled}>
       {children}
       <span className="button-arrow" aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 16 16" className="stroke">
@@ -71,6 +75,51 @@ export function PlayIcon({ size }: { size: number }) {
 
 export function Bubble({ filled }: { filled: boolean }) {
   return <span className={filled ? 'bubble filled' : 'bubble'} aria-hidden="true" />
+}
+
+type Named = Pick<Person, 'id' | 'name'> & Partial<Person>
+
+/** A person as the first letter of their name. Yours is gold. */
+export function Face({ person }: { person: Named }) {
+  return (
+    <span className={person.isMe ? 'face me' : 'face'} title={person.name}>
+      {[...person.name][0]!.toUpperCase()}
+    </span>
+  )
+}
+
+export function Faces({ people }: { people: Named[] }) {
+  return (
+    <span className="faces" role="img" aria-label={people.map((p) => p.name).join(', ')}>
+      {people.map((p) => (
+        <Face key={p.id} person={p} />
+      ))}
+    </span>
+  )
+}
+
+interface VotersProps {
+  people: Person[]
+  category: Category
+}
+
+export function VotedText({ people, category }: VotersProps) {
+  const voted = people.filter((p) => p.voted.includes(category.number))
+  return (
+    <strong>
+      {voted.length} of {people.length} voted
+    </strong>
+  )
+}
+
+/** Who has voted in a category, never what they voted for. */
+export function Voters({ people, category }: VotersProps) {
+  return (
+    <span className="split">
+      <Faces people={people.filter((p) => p.voted.includes(category.number))} />
+      <VotedText people={people} category={category} />
+    </span>
+  )
 }
 
 export function Gramophone() {

@@ -86,7 +86,11 @@ export function nextMission(progress: Progress): Category | undefined {
 }
 
 /** The next nominee without a take, searching from `from` and wrapping round. */
-export function nextUnheard(progress: Progress, category: Category, from: number): number | undefined {
+export function nextUnheard(
+  progress: Progress,
+  category: Category,
+  from: number,
+): number | undefined {
   const { nominees } = category
   return nominees
     .map((_, i) => (from + i) % nominees.length)
