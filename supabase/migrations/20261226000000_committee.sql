@@ -7,7 +7,7 @@
 create table members (
   id uuid primary key default gen_random_uuid(),
   name text not null check (name = trim(name) and length(name) between 1 and 20),
-  -- Proves who you are, in place of a password. Only its owner ever receives it.
+  -- Proves who you are, in place of a password.
   token uuid not null unique default gen_random_uuid(),
   created_at timestamptz not null default now()
 );

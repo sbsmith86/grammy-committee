@@ -41,6 +41,8 @@ async function call<T>(name: string, args: object): Promise<T> {
 
 export const join = (name: string) => call<string>('join_committee', { member_name: name })
 
+export const comeBack = (name: string) => call<string>('come_back', { member_name: name })
+
 export const memberNames = () => call<string[]>('member_names', {})
 
 export const sync = (token: string, changes: Progress) =>

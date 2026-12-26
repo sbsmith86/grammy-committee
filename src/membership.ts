@@ -6,7 +6,7 @@ import type { Pick, Progress, Take } from './progress'
 // Changes apply here first, wait in `unsent`, and go up on the next sync.
 
 export interface Membership {
-  /** Proves who you are. It is all another device needs to become you. */
+  /** Proves who you are. */
   token: string
   progress: Progress
   unsent: Progress
@@ -37,9 +37,10 @@ function newMembership(token: string): Membership {
   return { token, progress: nothing, unsent: nothing, offline: false }
 }
 
-function set(next: Membership): void {
+function set(next: Membership | undefined): void {
   membership = next
-  localStorage.setItem(KEY, JSON.stringify(next))
+  if (next) localStorage.setItem(KEY, JSON.stringify(next))
+  else localStorage.removeItem(KEY)
   listeners.forEach((notify) => notify())
 }
 
@@ -53,11 +54,17 @@ export function useMembership(): Membership | undefined {
   )
 }
 
-/** Makes this device yours: after joining, or from your personal link. */
+/** Makes this device yours. */
 export function become(token: string): void {
   document.cookie = `member=${token}; max-age=31536000; path=/; samesite=strict; secure`
   if (membership?.token !== token) set(newMembership(token))
   void sync()
+}
+
+/** Forgets who you are on this device. Your ballot stays with the committee. */
+export function leave(): void {
+  document.cookie = 'member=; max-age=0; path=/; samesite=strict; secure'
+  set(undefined)
 }
 
 export function change({ picks = {}, takes = {} }: Partial<Progress>): void {
@@ -96,9 +103,9 @@ async function sync(): Promise<void> {
   const { token, unsent } = membership
   try {
     const reply = await api.sync(token, unsent)
-    if (membership.token === token) set(applyReply(membership, unsent, reply))
+    if (membership?.token === token) set(applyReply(membership, unsent, reply))
   } catch {
-    if (membership.token === token) set({ ...membership, offline: true })
+    if (membership?.token === token) set({ ...membership, offline: true })
   }
   syncing = false
   if (syncAgain) {

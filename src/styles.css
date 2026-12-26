@@ -624,17 +624,6 @@ main {
   margin-top: 6px;
 }
 
-.personal {
-  margin-top: auto;
-  padding: 24px var(--gutter);
-}
-
-.personal p {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 15px;
-}
-
 /* Join */
 
 .join {
@@ -660,6 +649,35 @@ main {
   font-style: normal;
 }
 
+.join .bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.join h2 {
+  font-size: 18px;
+  text-transform: none;
+}
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.names button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 18px 0 8px;
+  border: 2px solid var(--gold);
+  border-radius: 24px;
+  font-weight: 700;
+}
+
 .join form {
   display: flex;
   flex-direction: column;
@@ -682,10 +700,6 @@ main {
   font-weight: 700;
 }
 
-.join [role='alert'] {
-  margin-top: 12px;
-}
-
 .details {
   display: flex;
   flex-direction: column;
@@ -698,6 +712,11 @@ main {
 }
 
 @media (hover: hover) {
+  .names button:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
   .row:hover,
   .nominee-row:hover {
     background: var(--gold-pale);
@@ -958,7 +977,7 @@ main {
   .committee {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr auto;
+    grid-template-rows: auto 1fr;
     padding: 0 8px 8px;
   }
 
