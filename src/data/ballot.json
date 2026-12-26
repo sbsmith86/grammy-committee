@@ -1,0 +1,827 @@
+[
+  {
+    "number": 1,
+    "name": "Record of the Year",
+    "kind": "song",
+    "description": "Honors the overall recording: the artist’s performance and the production, engineering, and mix that bring the track to life.",
+    "nominees": [
+      {
+        "artist": "Olivia Dean",
+        "title": "Man I Need"
+      },
+      {
+        "artist": "Ella Langley",
+        "title": "Choosin’ Texas"
+      },
+      {
+        "artist": "Bruno Mars",
+        "title": "I Just Might"
+      },
+      {
+        "artist": "RAYE",
+        "title": "WHERE IS MY HUSBAND!"
+      },
+      {
+        "artist": "Olivia Rodrigo",
+        "title": "the cure"
+      },
+      {
+        "artist": "ROSALÍA, Björk & Yves Tumor",
+        "title": "Berghain"
+      },
+      {
+        "artist": "Taylor Swift",
+        "title": "The Fate of Ophelia"
+      },
+      {
+        "artist": "Tame Impala with JENNIE",
+        "title": "Dracula"
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "name": "Album of the Year",
+    "kind": "album",
+    "description": "Honors the complete album as a body of work, recognizing the artists and the creative team behind the album.",
+    "nominees": [
+      {
+        "artist": "Phoebe Bridgers",
+        "title": "Lost Weekend"
+      },
+      {
+        "artist": "Olivia Dean",
+        "title": "The Art of Loving"
+      },
+      {
+        "artist": "Ella Langley",
+        "title": "Dandelion"
+      },
+      {
+        "artist": "Bruno Mars",
+        "title": "The Romantic"
+      },
+      {
+        "artist": "RAYE",
+        "title": "THIS MUSIC MAY CONTAIN HOPE."
+      },
+      {
+        "artist": "Olivia Rodrigo",
+        "title": "you seem pretty sad for a girl so in love"
+      },
+      {
+        "artist": "ROSALÍA",
+        "title": "LUX (Complete Works)"
+      },
+      {
+        "artist": "Taylor Swift",
+        "title": "The Life of a Showgirl"
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "name": "Song of the Year",
+    "kind": "song",
+    "description": "Recognizes songwriting: the composition itself, including the songwriters, lyrics, and melody—not the recording alone.",
+    "nominees": [
+      {
+        "artist": "ROSALÍA, Björk, Yves Tumor",
+        "title": "Berghain",
+        "songwriters": "Björk Guðmundsdóttir, Noah Goldstein, Jake Miller, Rosalía Vila Tobella & Dylan Wiggins"
+      },
+      {
+        "artist": "Ella Langley",
+        "title": "Choosin’ Texas",
+        "songwriters": "Luke Dick, Miranda Lambert, Ella Langley & Joybeth Taylor"
+      },
+      {
+        "artist": "Olivia Rodrigo",
+        "title": "the cure",
+        "songwriters": "Daniel Nigro & Olivia Rodrigo"
+      },
+      {
+        "artist": "Ariana Grande",
+        "title": "hate that i made you love me",
+        "songwriters": "Ariana Grande, Max Martin & Ilya Salmanzadeh"
+      },
+      {
+        "artist": "Taylor Swift",
+        "title": "I Knew It, I Knew You (from Toy Story 5)",
+        "songwriters": "Jack Antonoff & Taylor Swift"
+      },
+      {
+        "artist": "Olivia Dean",
+        "title": "Man I Need",
+        "songwriters": "Olivia Dean, Tobias Jesso Jr. & Zach Nahome"
+      },
+      {
+        "artist": "Bruno Mars",
+        "title": "Risk It All",
+        "songwriters": "Dernst Emile II, James Fauntleroy, Philip Lawrence & Bruno Mars"
+      },
+      {
+        "artist": "RAYE",
+        "title": "WHERE IS MY HUSBAND!",
+        "songwriters": "Rachel Keen & Mike Sabath"
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "name": "Best New Artist",
+    "kind": "person",
+    "description": "Recognizes an artist whose release-year breakthrough brought them into public awareness and significantly impacted the musical landscape.",
+    "nominees": [
+      {
+        "artist": "Angine de Poitrine"
+      },
+      {
+        "artist": "Geese"
+      },
+      {
+        "artist": "Ella Langley"
+      },
+      {
+        "artist": "Slayyyter"
+      },
+      {
+        "artist": "SIENNA SPIRO"
+      },
+      {
+        "artist": "Don Toliver"
+      },
+      {
+        "artist": "Remi Wolf"
+      },
+      {
+        "artist": "The Womack Sisters"
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "name": "Songwriter of the Year, Non-Classical",
+    "kind": "person",
+    "description": "Recognizes a songwriter’s body of eligible work during the year, considering songwriting achievement across multiple songs.",
+    "nominees": [
+      {
+        "artist": "Amy Allen"
+      },
+      {
+        "artist": "Edgar Barrera"
+      },
+      {
+        "artist": "RAYE"
+      },
+      {
+        "artist": "Joybeth Taylor"
+      },
+      {
+        "artist": "Theron Thomas"
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "name": "Best Pop Solo Performance",
+    "kind": "song",
+    "description": "Honors a standout solo vocal performance on a pop recording.",
+    "nominees": [
+      {
+        "artist": "Olivia Dean",
+        "title": "Man I Need"
+      },
+      {
+        "artist": "Bruno Mars",
+        "title": "Risk It All"
+      },
+      {
+        "artist": "RAYE",
+        "title": "WHERE IS MY HUSBAND!"
+      },
+      {
+        "artist": "Olivia Rodrigo",
+        "title": "the cure"
+      },
+      {
+        "artist": "ROSALÍA",
+        "title": "Sauvignon Blanc"
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "name": "Best Pop Duo/Group Performance",
+    "kind": "song",
+    "description": "Honors a pop performance by a duo, group, or collaborative pairing.",
+    "nominees": [
+      {
+        "artist": "Lady Gaga & Doechii",
+        "title": "RUNWAY"
+      },
+      {
+        "artist": "Madonna & Sabrina Carpenter",
+        "title": "Bring Your Love"
+      },
+      {
+        "artist": "RAYE featuring Hans Zimmer",
+        "title": "Click Clack Symphony."
+      },
+      {
+        "artist": "Taylor Swift & Sabrina Carpenter",
+        "title": "The Life of a Showgirl"
+      },
+      {
+        "artist": "Tame Impala with JENNIE",
+        "title": "Dracula"
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "name": "Best Pop Vocal Album",
+    "kind": "album",
+    "description": "Recognizes excellence in a pop vocal album as a complete album-length project.",
+    "nominees": [
+      {
+        "artist": "Olivia Dean",
+        "title": "The Art of Loving"
+      },
+      {
+        "artist": "Ariana Grande",
+        "title": "petal"
+      },
+      {
+        "artist": "Bruno Mars",
+        "title": "The Romantic"
+      },
+      {
+        "artist": "RAYE",
+        "title": "THIS MUSIC MAY CONTAIN HOPE."
+      },
+      {
+        "artist": "Olivia Rodrigo",
+        "title": "you seem pretty sad for a girl so in love"
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "name": "Best Dance/Electronic Recording",
+    "kind": "song",
+    "description": "Honors an individual dance/electronic recording, including its performance and production.",
+    "nominees": [
+      {
+        "artist": "Fred again.. (Jamie T)",
+        "title": "Lights Burn Dimmer"
+      },
+      {
+        "artist": "Madonna",
+        "title": "I Feel So Free"
+      },
+      {
+        "artist": "Slayyyter",
+        "title": "CRANK"
+      },
+      {
+        "artist": "Tame Impala",
+        "title": "My Old Ways"
+      },
+      {
+        "artist": "Tinashe",
+        "title": "Melatonin"
+      },
+      {
+        "artist": "underscores",
+        "title": "Music"
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "name": "Best Dance Pop Recording",
+    "kind": "song",
+    "description": "Recognizes a dance-pop recording that blends pop songwriting and vocals with dance-oriented production.",
+    "nominees": [
+      {
+        "artist": "Zara Larsson",
+        "title": "Blue Moon"
+      },
+      {
+        "artist": "Madonna",
+        "title": "Danceteria"
+      },
+      {
+        "artist": "RAYE",
+        "title": "Life Boat."
+      },
+      {
+        "artist": "Slayyyter",
+        "title": "DANCE..."
+      },
+      {
+        "artist": "Tinashe",
+        "title": "Too Easy"
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "name": "Best Dance/Electronic Album",
+    "kind": "album",
+    "description": "Honors a full-length dance/electronic album.",
+    "nominees": [
+      {
+        "artist": "Madonna",
+        "title": "CONFESSIONS II"
+      },
+      {
+        "artist": "Robyn",
+        "title": "Sexistential"
+      },
+      {
+        "artist": "Skrillex",
+        "title": "SOMA"
+      },
+      {
+        "artist": "Slayyyter",
+        "title": "WOR$T GIRL IN AMERICA"
+      },
+      {
+        "artist": "Tame Impala",
+        "title": "Deadbeat"
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "name": "Best Remixed Recording",
+    "kind": "remix",
+    "description": "Recognizes an outstanding remix that reimagines an existing recording.",
+    "nominees": [
+      {
+        "artist": "Fred again.. & Tom Norris",
+        "title": "Beto’s Horns (fred remix)",
+        "originalArtist": "Ca7riel & Paco Amoroso"
+      },
+      {
+        "artist": "Austin Millz",
+        "title": "I Just Might (Austin Millz remix)",
+        "originalArtist": "Bruno Mars"
+      },
+      {
+        "artist": "Stuart Price",
+        "title": "Love Sensation",
+        "originalArtist": "Madonna & Kylie Minogue"
+      },
+      {
+        "artist": "Chris Lake",
+        "title": "Opalite (Chris Lake Remix)",
+        "originalArtist": "Taylor Swift"
+      },
+      {
+        "artist": "Boys Noize",
+        "title": "A Question of Trust - Boys Noize Remix",
+        "originalArtist": "Nine Inch Nails"
+      },
+      {
+        "artist": "David Guetta & Hypaton",
+        "title": "WHERE IS MY HUSBAND!",
+        "originalArtist": "RAYE"
+      }
+    ]
+  },
+  {
+    "number": 19,
+    "name": "Best Alternative Music Performance",
+    "kind": "song",
+    "description": "Honors an outstanding performance in alternative music, with emphasis on the recording’s artistic execution.",
+    "nominees": [
+      {
+        "artist": "Angine de Poitrine",
+        "title": "Fabienk"
+      },
+      {
+        "artist": "Phoebe Bridgers",
+        "title": "Kill Me"
+      },
+      {
+        "artist": "Geese",
+        "title": "Au Pays du Cocaine"
+      },
+      {
+        "artist": "ROSALÍA",
+        "title": "Reliquia"
+      },
+      {
+        "artist": "Hayley Williams",
+        "title": "Showbiz"
+      }
+    ]
+  },
+  {
+    "number": 20,
+    "name": "Best Alternative Music Album",
+    "kind": "album",
+    "description": "Recognizes excellence in a full alternative music album.",
+    "nominees": [
+      {
+        "artist": "Alabama Shakes",
+        "title": "I Must Be Dreaming"
+      },
+      {
+        "artist": "Phoebe Bridgers",
+        "title": "Lost Weekend"
+      },
+      {
+        "artist": "Charli xcx",
+        "title": "Music, Fashion, Film"
+      },
+      {
+        "artist": "Geese",
+        "title": "Getting Killed"
+      },
+      {
+        "artist": "Gorillaz",
+        "title": "The Mountain"
+      },
+      {
+        "artist": "ROSALÍA",
+        "title": "LUX (Complete Works)"
+      }
+    ]
+  },
+  {
+    "number": 21,
+    "name": "Best R&B Solo Performance",
+    "kind": "song",
+    "description": "Honors an outstanding solo R&B vocal performance.",
+    "nominees": [
+      {
+        "artist": "Beyoncé",
+        "title": "MORNING DEW (DONK)"
+      },
+      {
+        "artist": "Kehlani",
+        "title": "Out The Window"
+      },
+      {
+        "artist": "Victoria Monét",
+        "title": "Let Me"
+      },
+      {
+        "artist": "Jill Scott",
+        "title": "Pressha"
+      },
+      {
+        "artist": "Tems",
+        "title": "What You Need"
+      }
+    ]
+  },
+  {
+    "number": 22,
+    "name": "Best R&B Collaboration or Duo/Group Performance",
+    "kind": "song",
+    "description": "Recognizes an outstanding R&B performance by a duo, group, or featured collaboration.",
+    "nominees": [
+      {
+        "artist": "Chris Brown featuring Leon Thomas",
+        "title": "Fallin’"
+      },
+      {
+        "artist": "Lalah Hathaway featuring J. Ivy",
+        "title": "47th Street"
+      },
+      {
+        "artist": "Kehlani featuring Leon Thomas",
+        "title": "Sweet Nuthins"
+      },
+      {
+        "artist": "PJ Morton featuring Keyon Harrold",
+        "title": "Mess"
+      },
+      {
+        "artist": "Jill Scott featuring JID",
+        "title": "To B Honest"
+      }
+    ]
+  },
+  {
+    "number": 23,
+    "name": "Best Traditional R&B Performance",
+    "kind": "song",
+    "description": "Honors an outstanding performance rooted in traditional R&B styles.",
+    "nominees": [
+      {
+        "artist": "Durand Bernarr",
+        "title": "I Found Myself"
+      },
+      {
+        "artist": "Lalah Hathaway",
+        "title": "Can’t Let Go"
+      },
+      {
+        "artist": "Jill Scott",
+        "title": "Beautiful People"
+      },
+      {
+        "artist": "Leon Thomas",
+        "title": "My Muse"
+      },
+      {
+        "artist": "The Womack Sisters",
+        "title": "If I Let You"
+      }
+    ]
+  },
+  {
+    "number": 24,
+    "name": "Best R&B Song",
+    "kind": "song",
+    "description": "Recognizes songwriting in the R&B genre, honoring the composition and its songwriters.",
+    "nominees": [
+      {
+        "artist": "Victoria Monét",
+        "title": "Let Me"
+      },
+      {
+        "artist": "Leon Thomas",
+        "title": "My Muse"
+      },
+      {
+        "artist": "Kehlani",
+        "title": "Out The Window"
+      },
+      {
+        "artist": "Jill Scott",
+        "title": "Pressha"
+      },
+      {
+        "artist": "Tems",
+        "title": "What You Need"
+      }
+    ]
+  },
+  {
+    "number": 25,
+    "name": "Best Progressive R&B Album",
+    "kind": "album",
+    "description": "Recognizes an R&B album that pushes creative boundaries through contemporary, experimental, or innovative approaches.",
+    "nominees": [
+      {
+        "artist": "Durand Bernarr",
+        "title": "BERNARR."
+      },
+      {
+        "artist": "Moonchild",
+        "title": "Waves"
+      },
+      {
+        "artist": "Tank and The Bangas",
+        "title": "The Last Balloon"
+      },
+      {
+        "artist": "Leon Thomas",
+        "title": "PHOLKS"
+      },
+      {
+        "artist": "Thundercat",
+        "title": "Distracted"
+      }
+    ]
+  },
+  {
+    "number": 26,
+    "name": "Best R&B Album",
+    "kind": "album",
+    "description": "Honors excellence in a full-length R&B album.",
+    "nominees": [
+      {
+        "artist": "Chris Brown",
+        "title": "BROWN (The Chocolate Edition)"
+      },
+      {
+        "artist": "Alex Isley",
+        "title": "When The City Sleeps"
+      },
+      {
+        "artist": "Kehlani",
+        "title": "Kehlani"
+      },
+      {
+        "artist": "PJ Morton",
+        "title": "Saturday Night"
+      },
+      {
+        "artist": "Jill Scott",
+        "title": "To Whom This May Concern"
+      }
+    ]
+  },
+  {
+    "number": 27,
+    "name": "Best Rap Performance",
+    "kind": "song",
+    "description": "Recognizes an outstanding rap vocal performance on an individual track.",
+    "nominees": [
+      {
+        "artist": "Baby Keem featuring Kendrick Lamar & Momo Boyd",
+        "title": "Good Flirts"
+      },
+      {
+        "artist": "Cardi B",
+        "title": "ErrTime"
+      },
+      {
+        "artist": "De La Soul featuring Nas",
+        "title": "Run It Back!!"
+      },
+      {
+        "artist": "T.I.",
+        "title": "LET ’EM KNOW"
+      },
+      {
+        "artist": "Don Toliver",
+        "title": "Body"
+      }
+    ]
+  },
+  {
+    "number": 28,
+    "name": "Best Melodic Rap Performance",
+    "kind": "song",
+    "description": "Honors a rap performance that incorporates melodic vocals, singing, or tuneful delivery.",
+    "nominees": [
+      {
+        "artist": "Busta Rhymes (& J Dilla featuring D’Angelo)",
+        "title": "This Woman"
+      },
+      {
+        "artist": "Cardi B featuring Kehlani",
+        "title": "Safe"
+      },
+      {
+        "artist": "Doechii featuring SZA",
+        "title": "girl, get up."
+      },
+      {
+        "artist": "Don Toliver",
+        "title": "E85"
+      },
+      {
+        "artist": "Wale featuring Leon Thomas",
+        "title": "Watching Us"
+      }
+    ]
+  },
+  {
+    "number": 29,
+    "name": "Best Rap Song",
+    "kind": "song",
+    "description": "Recognizes songwriting in rap: the composition and its credited songwriters.",
+    "nominees": [
+      {
+        "artist": "Don Toliver",
+        "title": "E85"
+      },
+      {
+        "artist": "Cardi B",
+        "title": "ErrTime"
+      },
+      {
+        "artist": "Doechii featuring SZA",
+        "title": "girl, get up."
+      },
+      {
+        "artist": "T.I.",
+        "title": "LET ’EM KNOW"
+      },
+      {
+        "artist": "Yung Miami",
+        "title": "Spend Dat"
+      }
+    ]
+  },
+  {
+    "number": 30,
+    "name": "Best Rap Album",
+    "kind": "album",
+    "description": "Honors excellence in a full-length rap album.",
+    "nominees": [
+      {
+        "artist": "Busta Rhymes (& J Dilla)",
+        "title": "DILLAGENCE II"
+      },
+      {
+        "artist": "Cardi B",
+        "title": "AM I THE DRAMA?"
+      },
+      {
+        "artist": "Rapsody",
+        "title": "God Gotta Afro & Gold Hoops"
+      },
+      {
+        "artist": "Don Toliver",
+        "title": "OCTANE"
+      },
+      {
+        "artist": "Wale",
+        "title": "everything is a lot."
+      },
+      {
+        "artist": "Kanye West (Ye)",
+        "title": "BULLY - DELUXE"
+      }
+    ]
+  },
+  {
+    "number": 38,
+    "name": "Best Traditional Pop Vocal Performance",
+    "kind": "song",
+    "description": "Honors an outstanding vocal performance in a traditional pop style.",
+    "nominees": [
+      {
+        "artist": "Olivia Dean",
+        "title": "A Couple Minutes"
+      },
+      {
+        "artist": "Cynthia Erivo & Ariana Grande",
+        "title": "For Good"
+      },
+      {
+        "artist": "Laufey",
+        "title": "Madwoman"
+      },
+      {
+        "artist": "RAYE",
+        "title": "I Hate The Way I Look Today."
+      },
+      {
+        "artist": "Nicole Zuraitis featuring Gilad Hekselman",
+        "title": "all that’s left"
+      }
+    ]
+  },
+  {
+    "number": 74,
+    "name": "Best Comedy Album",
+    "kind": "album",
+    "description": "Recognizes excellence in a comedy album, including stand-up and other recorded comedy performances.",
+    "nominees": [
+      {
+        "artist": "Nikki Glaser",
+        "title": "Good Girl"
+      },
+      {
+        "artist": "Trevor Noah",
+        "title": "Joy in The Trenches"
+      },
+      {
+        "artist": "Wanda Sykes",
+        "title": "Legacy"
+      },
+      {
+        "artist": "Fred Armisen",
+        "title": "100 Sound Effects"
+      },
+      {
+        "artist": "Jeff Ross",
+        "title": "Take a Banana for the Ride"
+      },
+      {
+        "artist": "Dave Chappelle",
+        "title": "The Unstoppable..."
+      }
+    ]
+  },
+  {
+    "number": 80,
+    "name": "Best Music Video",
+    "kind": "video",
+    "description": "Recognizes excellence in an official music video for an individual track, including the video’s creative direction and production.",
+    "nominees": [
+      {
+        "artist": "Phoebe Bridgers",
+        "title": "Lost Boys"
+      },
+      {
+        "artist": "GENER8ION & Yung Lean",
+        "title": "STORM"
+      },
+      {
+        "artist": "Ariana Grande",
+        "title": "hate that i made you love me"
+      },
+      {
+        "artist": "RAYE featuring Hans Zimmer",
+        "title": "Click Clack Symphony."
+      },
+      {
+        "artist": "ROSALÍA featuring Björk & Yves Tumor",
+        "title": "Berghain"
+      }
+    ]
+  }
+]

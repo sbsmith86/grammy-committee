@@ -1,0 +1,298 @@
+{
+  "Olivia Dean": {
+    "from": "London",
+    "sound": "Soul pop"
+  },
+  "Ella Langley": {
+    "from": "Alabama",
+    "sound": "Country",
+    "startWith": "Choosin’ Texas"
+  },
+  "Bruno Mars": {
+    "from": "Honolulu",
+    "sound": "Pop, funk"
+  },
+  "RAYE": {
+    "from": "London",
+    "sound": "Pop, R&B, jazz"
+  },
+  "Olivia Rodrigo": {
+    "from": "California",
+    "sound": "Pop rock"
+  },
+  "ROSALÍA": {
+    "from": "Catalonia, Spain",
+    "sound": "Flamenco, art pop"
+  },
+  "Taylor Swift": {
+    "from": "Pennsylvania",
+    "sound": "Pop"
+  },
+  "Tame Impala": {
+    "from": "Perth, Australia",
+    "sound": "Psychedelic pop"
+  },
+  "Phoebe Bridgers": {
+    "from": "Los Angeles",
+    "sound": "Indie rock"
+  },
+  "Ariana Grande": {
+    "from": "Florida",
+    "sound": "Pop, R&B"
+  },
+  "Angine de Poitrine": {
+    "from": "Quebec",
+    "sound": "Masked math rock duo",
+    "startWith": "Fabienk"
+  },
+  "Geese": {
+    "from": "Brooklyn",
+    "sound": "Rock",
+    "startWith": "Au Pays du Cocaine"
+  },
+  "Slayyyter": {
+    "from": "Missouri",
+    "sound": "Electropop, electroclash",
+    "startWith": "Yes Goddd"
+  },
+  "SIENNA SPIRO": {
+    "from": "London",
+    "sound": "Vintage soul, ballads",
+    "startWith": "Die On This Hill"
+  },
+  "Don Toliver": {
+    "from": "Houston",
+    "sound": "Melodic rap, R&B",
+    "startWith": "No Pole"
+  },
+  "Remi Wolf": {
+    "from": "California",
+    "sound": "Funky indie pop",
+    "startWith": "Photo ID"
+  },
+  "The Womack Sisters": {
+    "from": "Raised across Europe and Thailand",
+    "sound": "Soul, R&B",
+    "startWith": "If I Let You"
+  },
+  "Amy Allen": {
+    "from": "Maine",
+    "sound": "Pop songwriting"
+  },
+  "Edgar Barrera": {
+    "from": "McAllen, Texas",
+    "sound": "Latin songwriting"
+  },
+  "Theron Thomas": {
+    "from": "U.S. Virgin Islands",
+    "sound": "R&B and rap songwriting"
+  },
+  "Lady Gaga": {
+    "from": "New York",
+    "sound": "Pop"
+  },
+  "Madonna": {
+    "from": "Michigan",
+    "sound": "Dance pop"
+  },
+  "Fred again..": {
+    "from": "London",
+    "sound": "Electronic"
+  },
+  "Tinashe": {
+    "from": "Los Angeles",
+    "sound": "R&B, dance"
+  },
+  "underscores": {
+    "from": "San Francisco",
+    "sound": "Hyperpop"
+  },
+  "Zara Larsson": {
+    "from": "Stockholm",
+    "sound": "Dance pop"
+  },
+  "Robyn": {
+    "from": "Stockholm",
+    "sound": "Electropop"
+  },
+  "Skrillex": {
+    "from": "Los Angeles",
+    "sound": "Dubstep, electronic"
+  },
+  "Austin Millz": {
+    "from": "New York",
+    "sound": "House, electronic"
+  },
+  "Stuart Price": {
+    "from": "England",
+    "sound": "Dance production"
+  },
+  "Chris Lake": {
+    "from": "England",
+    "sound": "House"
+  },
+  "Boys Noize": {
+    "from": "Germany",
+    "sound": "Techno, electro"
+  },
+  "David Guetta": {
+    "from": "Paris",
+    "sound": "House, dance pop"
+  },
+  "Hayley Williams": {
+    "from": "Tennessee",
+    "sound": "Alt rock (Paramore)"
+  },
+  "Alabama Shakes": {
+    "from": "Alabama",
+    "sound": "Blues rock, soul"
+  },
+  "Charli xcx": {
+    "from": "England",
+    "sound": "Electronic pop"
+  },
+  "Gorillaz": {
+    "from": "England",
+    "sound": "Cartoon band, genre mix"
+  },
+  "Beyoncé": {
+    "from": "Houston",
+    "sound": "R&B, pop"
+  },
+  "Kehlani": {
+    "from": "Oakland",
+    "sound": "R&B"
+  },
+  "Victoria Monét": {
+    "from": "Sacramento",
+    "sound": "R&B"
+  },
+  "Jill Scott": {
+    "from": "Philadelphia",
+    "sound": "Neo soul"
+  },
+  "Tems": {
+    "from": "Lagos",
+    "sound": "Afrobeats, R&B"
+  },
+  "Chris Brown": {
+    "from": "Virginia",
+    "sound": "R&B"
+  },
+  "Lalah Hathaway": {
+    "from": "Chicago",
+    "sound": "R&B, jazz"
+  },
+  "PJ Morton": {
+    "from": "New Orleans",
+    "sound": "Soul, gospel"
+  },
+  "Durand Bernarr": {
+    "from": "Cleveland",
+    "sound": "R&B, funk"
+  },
+  "Leon Thomas": {
+    "from": "Brooklyn",
+    "sound": "R&B"
+  },
+  "Moonchild": {
+    "from": "Los Angeles",
+    "sound": "Neo soul, jazz"
+  },
+  "Tank and The Bangas": {
+    "from": "New Orleans",
+    "sound": "Funk, soul, spoken word"
+  },
+  "Thundercat": {
+    "from": "Los Angeles",
+    "sound": "Jazz funk bass"
+  },
+  "Alex Isley": {
+    "from": "New Jersey",
+    "sound": "R&B"
+  },
+  "Baby Keem": {
+    "from": "Las Vegas",
+    "sound": "Rap"
+  },
+  "Cardi B": {
+    "from": "The Bronx",
+    "sound": "Rap"
+  },
+  "De La Soul": {
+    "from": "Long Island",
+    "sound": "Alternative hip-hop"
+  },
+  "T.I.": {
+    "from": "Atlanta",
+    "sound": "Southern rap"
+  },
+  "Busta Rhymes": {
+    "from": "Brooklyn",
+    "sound": "Rap"
+  },
+  "Doechii": {
+    "from": "Tampa",
+    "sound": "Rap"
+  },
+  "Wale": {
+    "from": "Washington, DC",
+    "sound": "Rap"
+  },
+  "Yung Miami": {
+    "from": "Miami",
+    "sound": "Rap"
+  },
+  "Rapsody": {
+    "from": "North Carolina",
+    "sound": "Lyrical rap"
+  },
+  "Kanye West": {
+    "from": "Chicago",
+    "sound": "Rap"
+  },
+  "Cynthia Erivo": {
+    "from": "London",
+    "sound": "Musical theater, soul"
+  },
+  "Laufey": {
+    "from": "Iceland",
+    "sound": "Jazz pop"
+  },
+  "Nicole Zuraitis": {
+    "from": "Connecticut",
+    "sound": "Vocal jazz"
+  },
+  "Nikki Glaser": {
+    "from": "Missouri",
+    "sound": "Stand-up"
+  },
+  "Trevor Noah": {
+    "from": "Johannesburg",
+    "sound": "Stand-up"
+  },
+  "Wanda Sykes": {
+    "from": "Virginia",
+    "sound": "Stand-up"
+  },
+  "Fred Armisen": {
+    "from": "New York",
+    "sound": "Sketch and music comedy"
+  },
+  "Jeff Ross": {
+    "from": "New Jersey",
+    "sound": "Roast comedy"
+  },
+  "Dave Chappelle": {
+    "from": "Washington, DC",
+    "sound": "Stand-up"
+  },
+  "GENER8ION": {
+    "from": "France",
+    "sound": "Electronic"
+  },
+  "Joybeth Taylor": {
+    "sound": "Country songwriting",
+    "startWith": "Choosin’ Texas"
+  }
+}
