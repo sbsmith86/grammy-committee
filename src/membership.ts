@@ -15,7 +15,7 @@ export interface Membership {
   offline: boolean
 }
 
-const KEY = 'grammy-committee'
+const KEY = 'grammy-committee/membership'
 const SYNC_EVERY = 15_000
 const nothing: Progress = { picks: {}, takes: {} }
 
