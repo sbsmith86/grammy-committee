@@ -1,6 +1,6 @@
 # The Grammy Committee
 
-A friends' choice ballot for the 2027 Grammys (February 7, 2027). Each category is a mission: listen to the nominees, give each one a take, then make your pick. You see how the rest of the committee voted in a category once you have voted in it.
+A friends' choice ballot for the 2027 GrAmmY's (February 7, 2027). Each category is a mission: listen to the nominees, give each one a take, then make your pick. You see how the rest of the committee voted in a category once you have voted in it.
 
 There is one committee. Anyone with the site's address can join it with a name.
 

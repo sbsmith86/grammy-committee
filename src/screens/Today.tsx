@@ -21,7 +21,7 @@ export function Today({ membership, today }: { membership: Membership; today: st
         <div className="split">
           <div className="days">
             <strong>{days}</strong>
-            <span>{days === 1 ? 'day' : 'days'} to the Grammys</span>
+            <span>{days === 1 ? 'day' : 'days'} to the GrAmmY's</span>
           </div>
           <Gramophone />
           <button
