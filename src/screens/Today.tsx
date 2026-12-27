@@ -1,5 +1,5 @@
 import { categories } from '../ballot'
-import { GoButton, Gramophone, Stat, Voters } from '../components'
+import { GoButton, Grammy, Gramophone, Stat, Voters } from '../components'
 import type { Membership } from '../membership'
 import { people } from '../people'
 import { daysToShow, heardCount, nextMission, streak, thisWeek } from '../progress'
@@ -21,7 +21,13 @@ export function Today({ membership, today }: { membership: Membership; today: st
         <div className="split">
           <div className="days">
             <strong>{days}</strong>
-            <span>{days === 1 ? 'day' : 'days'} to the GrAmmY's</span>
+            <p>
+              {days === 1 ? 'day' : 'days'} to the{' '}
+              <span className="show">
+                <Grammy />
+                ’s
+              </span>
+            </p>
           </div>
           <Gramophone />
           <button

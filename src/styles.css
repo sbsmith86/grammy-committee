@@ -321,6 +321,89 @@ main {
   font-weight: 800;
 }
 
+/* The name: G, A and Y heavy and in color, the rest light. */
+.grammy {
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.grammy b {
+  font-size: 1.36em;
+  font-weight: 1000;
+  line-height: 0;
+  background: linear-gradient(100deg, var(--from), var(--to));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.grammy b:nth-of-type(1) {
+  --from: #e0286a;
+  --to: #f07a1a;
+}
+
+.grammy b:nth-of-type(2) {
+  --from: #d99a00;
+  --to: #17a05c;
+}
+
+.grammy b:nth-of-type(3) {
+  --from: #1f86e0;
+  --to: #8f45dc;
+}
+
+.ink .grammy b:nth-of-type(1),
+.join .grammy b:nth-of-type(1) {
+  --from: #ff5c8d;
+  --to: #ffa24d;
+}
+
+.ink .grammy b:nth-of-type(2),
+.join .grammy b:nth-of-type(2) {
+  --from: #ffe04d;
+  --to: #4fd488;
+}
+
+.ink .grammy b:nth-of-type(3),
+.join .grammy b:nth-of-type(3) {
+  --from: #4fb0ff;
+  --to: #b57bff;
+}
+
+.show {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.7em;
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.join .grammy {
+  display: block;
+  margin: 0.2em 0 0.06em;
+  font-size: 1.36em;
+}
+
+/* The shine crosses the gramophone when a screen opens, then every 7 seconds. */
+.shine {
+  animation: shine 7s ease-in-out infinite;
+}
+
+@keyframes shine {
+  25%,
+  100% {
+    transform: translateX(205px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shine {
+    animation: none;
+  }
+}
+
 /* Today */
 
 .countdown {
@@ -343,7 +426,7 @@ main {
   line-height: 0.76;
 }
 
-.days span {
+.days p {
   font-size: 18px;
   font-weight: 700;
 }
@@ -732,8 +815,8 @@ main {
 
 .join {
   min-height: 100dvh;
-  gap: 32px;
-  padding: calc(56px + var(--safe-top)) var(--gutter) calc(24px + var(--safe-bottom));
+  gap: 24px;
+  padding: calc(32px + var(--safe-top)) var(--gutter) calc(24px + var(--safe-bottom));
   background: var(--ink);
   color: #fff;
 }
@@ -745,7 +828,7 @@ main {
 }
 
 .join h1 {
-  font-size: 52px;
+  font-size: min(52px, 13.3vw);
 }
 
 .join em {
@@ -978,7 +1061,7 @@ main {
     gap: 24px;
   }
 
-  .days span {
+  .days p {
     font-size: 24px;
   }
 

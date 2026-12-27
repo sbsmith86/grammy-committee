@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { comeBack, join, memberNames, Refusal } from '../api'
 import { categories } from '../ballot'
-import { Face, GoButton, Gramophone } from '../components'
+import { Face, GoButton, Grammy, Gramophone } from '../components'
 import { become } from '../membership'
 import { navigate } from '../router'
 
@@ -46,7 +46,7 @@ export function Join() {
       <div className="intro">
         <Gramophone />
         <h1>
-          The Grammy <em>Committee</em>
+          The <Grammy /> <em>Committee</em>
         </h1>
         <p>{categories.length} categories, one pick each</p>
       </div>
