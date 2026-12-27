@@ -956,6 +956,11 @@ main {
     font-size: 84px;
   }
 
+  .show {
+    display: inline;
+    font-size: 1.2em;
+  }
+
   .countdown + .body {
     gap: 14px;
     padding-block: 16px;
