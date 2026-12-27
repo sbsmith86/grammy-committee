@@ -3,7 +3,7 @@ import { categories, findCategory, groups, listenUrl, workKey } from './ballot'
 import {
   daysToShow,
   heardCount,
-  nextMission,
+  nextCategory,
   nextUnheard,
   rank,
   streak,
@@ -34,7 +34,7 @@ describe('ballot', () => {
   })
 })
 
-describe('missions', () => {
+describe('next category', () => {
   it('counts a song heard once in every category it is up for', () => {
     const record = findCategory(1)!
     const pop = findCategory(7)!
@@ -47,7 +47,7 @@ describe('missions', () => {
   it('suggests every category once, people last', () => {
     let progress = empty
     const order: string[] = []
-    for (let c = nextMission(progress); c; c = nextMission(progress)) {
+    for (let c = nextCategory(progress); c; c = nextCategory(progress)) {
       order.push(c.kind)
       progress = {
         takes: {

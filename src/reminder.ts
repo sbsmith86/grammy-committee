@@ -1,7 +1,7 @@
 import {
   daysToShow,
   heardCount,
-  nextMission,
+  nextCategory,
   streak,
   thisWeek,
   weekday,
@@ -12,7 +12,7 @@ import { categories, type Category } from './ballot'
 // What a reminder says. The app previews it and the scheduled sender pushes it.
 
 export interface ReminderChoices {
-  /** Days for "Next mission", where 0 is Monday. */
+  /** Days for "Next category", where 0 is Monday. */
   days: number[]
   mission: boolean
   streak: boolean
@@ -29,7 +29,7 @@ export interface Reminder {
 const SUNDAY = 6
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
-export function missionReminder(progress: Progress, next: Category): Reminder {
+export function categoryReminder(progress: Progress, next: Category): Reminder {
   const heard = heardCount(progress, next)
   const unheard = next.nominees.length - heard
   return {
@@ -39,7 +39,7 @@ export function missionReminder(progress: Progress, next: Category): Reminder {
       : heard
         ? `${unheard} new, ${heard} already heard`
         : `${unheard} to hear`,
-    path: `/mission/${next.number}`,
+    path: `/category/${next.number}`,
   }
 }
 
@@ -49,7 +49,7 @@ export function reminderFor(
   choices: ReminderChoices,
   progress: Progress,
 ): Reminder | undefined {
-  const next = nextMission(progress)
+  const next = nextCategory(progress)
   const daysLeft = daysToShow(day)
   if (!next || daysLeft === 0) return
 
@@ -70,5 +70,5 @@ export function reminderFor(
       path: '/',
     }
   }
-  if (choices.mission && choices.days.includes(weekday(day))) return missionReminder(progress, next)
+  if (choices.mission && choices.days.includes(weekday(day))) return categoryReminder(progress, next)
 }

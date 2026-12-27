@@ -11,7 +11,7 @@ interface Props {
   onBack: () => void
 }
 
-export function Mission({ category, membership, onBack }: Props) {
+export function Nominees({ category, membership, onBack }: Props) {
   const { progress } = membership
   const everyone = people(membership)
   const heard = heardCount(progress, category)
@@ -20,7 +20,7 @@ export function Mission({ category, membership, onBack }: Props) {
   const verb = category.kind === 'video' ? 'Watch' : 'Listen to'
 
   return (
-    <div className="screen mission">
+    <div className="screen nominees">
       <header className="card gold-light">
         <div className="split">
           <BackButton onClick={onBack} />
@@ -36,7 +36,7 @@ export function Mission({ category, membership, onBack }: Props) {
         {category.nominees.map((nominee, i) => {
           const { main, sub = artistInfo(nominee)?.sound } = labels(nominee)
           const take = progress.takes[workKey(category, nominee)]
-          const open = () => navigate(`/mission/${category.number}/nominee/${i}`)
+          const open = () => navigate(`/category/${category.number}/nominee/${i}`)
           return (
             <li key={i} className="nominee-row">
               {/* Plays in YouTube, and leaves the nominee open here to come back to. */}
@@ -75,7 +75,7 @@ export function Mission({ category, membership, onBack }: Props) {
       <div className="dock">
         <button
           className={heard === total ? 'button gold' : 'button outline'}
-          onClick={() => navigate(`/mission/${category.number}/pick`)}
+          onClick={() => navigate(`/category/${category.number}/pick`)}
         >
           {picked ? 'Change my pick' : 'Make my pick'}
         </button>

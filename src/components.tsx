@@ -6,7 +6,6 @@ import { navigate } from './router'
 
 export const tabs = [
   { path: '/', name: 'Today' },
-  { path: '/missions', name: 'Missions' },
   { path: '/ballot', name: 'Ballot' },
   { path: '/committee', name: 'Committee' },
 ]

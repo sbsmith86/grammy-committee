@@ -9,9 +9,8 @@ import { Ballot } from './screens/Ballot'
 import { Committee } from './screens/Committee'
 import { Done } from './screens/Done'
 import { Join } from './screens/Join'
-import { Mission } from './screens/Mission'
-import { Missions } from './screens/Missions'
 import { Nominee } from './screens/Nominee'
+import { Nominees } from './screens/Nominees'
 import { Pick } from './screens/Pick'
 import { Reminders } from './screens/Reminders'
 import { Today } from './screens/Today'
@@ -46,17 +45,16 @@ export function App() {
 
   function screen() {
     const today = localDay(new Date())
-    if (section === 'missions') return <Missions progress={progress} />
     if (section === 'ballot') return <Ballot progress={progress} />
     if (section === 'reminders') {
       return <Reminders membership={membership!} onBack={() => navigateUp('/')} />
     }
     if (section === 'committee') return <Committee membership={membership!} />
 
-    const category = section === 'mission' ? findCategory(Number(id)) : undefined
+    const category = section === 'category' ? findCategory(Number(id)) : undefined
     if (!category) return <Today membership={membership!} today={today} />
 
-    const mission = `/mission/${category.number}`
+    const start = `/category/${category.number}`
     const pick = progress.picks[category.number]
     const nominee = category.nominees[Number(index)]
 
@@ -66,14 +64,14 @@ export function App() {
           category={category}
           index={Number(index)}
           take={progress.takes[workKey(category, nominee)]}
-          onBack={() => navigateUp(mission)}
+          onBack={() => navigateUp(start)}
           onTake={(take: Take) => {
             const takes = { [workKey(category, nominee)]: take }
             change({ takes })
             const updated = { ...progress, takes: { ...progress.takes, ...takes } }
             const next = nextUnheard(updated, category, Number(index) + 1)
-            if (next === undefined) navigateUp(mission)
-            else navigate(`${mission}/nominee/${next}`, { replace: true })
+            if (next === undefined) navigateUp(start)
+            else navigate(`${start}/nominee/${next}`, { replace: true })
           }}
         />
       )
@@ -83,11 +81,11 @@ export function App() {
         <Pick
           category={category}
           progress={progress}
-          onBack={() => navigateUp(pick ? `${mission}/done` : mission)}
+          onBack={() => navigateUp(pick ? `${start}/done` : start)}
           onPick={(chosen) => {
             change({ picks: { [category.number]: { nominee: chosen, day: pick?.day ?? today } } })
-            if (pick) navigateUp(`${mission}/done`)
-            else navigate(`${mission}/done`, { replace: true })
+            if (pick) navigateUp(`${start}/done`)
+            else navigate(`${start}/done`, { replace: true })
           }}
         />
       )
@@ -103,7 +101,7 @@ export function App() {
       )
     }
     return (
-      <Mission
+      <Nominees
         category={category}
         membership={membership!}
         onBack={() => navigateUp(lastTab.current)}

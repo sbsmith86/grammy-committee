@@ -13,20 +13,20 @@ const tuesday = '2026-12-29'
 const wednesday = '2026-12-30'
 const sunday = '2027-01-03'
 
-it('names the next mission on your days only', () => {
+it('names the next category on your days only', () => {
   expect(reminderFor(tuesday, all, none)).toEqual({
     title: 'Best Pop Solo Performance',
     body: '5 to hear',
-    path: '/mission/7',
+    path: '/category/7',
   })
   expect(reminderFor(wednesday, all, none)).toBeUndefined()
   expect(reminderFor(tuesday, { ...all, mission: false }, none)).toBeUndefined()
 })
 
-it('warns on Sunday when the week is short, and otherwise names the next mission', () => {
+it('warns on Sunday when the week is short, and otherwise names the next category', () => {
   expect(reminderFor(sunday, all, picked(3, tuesday))!.title).toBe('2 picks short this week')
-  expect(reminderFor(sunday, all, picked(5, tuesday))!.path).toMatch(/^\/mission/)
-  expect(reminderFor(sunday, { ...all, streak: false }, none)!.path).toMatch(/^\/mission/)
+  expect(reminderFor(sunday, all, picked(5, tuesday))!.path).toMatch(/^\/category/)
+  expect(reminderFor(sunday, { ...all, streak: false }, none)!.path).toMatch(/^\/category/)
 })
 
 it('mentions a streak only if there is one to lose', () => {
