@@ -6,6 +6,7 @@
   --muted: #5b5e57;
   --line: #dedfda;
   --gutter: 24px;
+  --header: 0px;
   --safe-top: env(safe-area-inset-top);
   --safe-bottom: env(safe-area-inset-bottom);
   font:
@@ -566,6 +567,23 @@ main {
 
 /* Nominees */
 
+.nominees {
+  flex: none;
+  scroll-margin-top: var(--header);
+}
+
+/* Room for the last category to reach the top, like the others. */
+.nominees:last-child {
+  min-height: calc(100dvh - var(--header));
+}
+
+/* Holds the pick button below the category's card, so it can't cover it. */
+.nominees .list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
 .nominee-row {
   display: flex;
   align-items: center;
@@ -967,6 +985,7 @@ main {
 @media (min-width: 900px) {
   :root {
     --gutter: 40px;
+    --header: 72px;
   }
 
   .app {
@@ -1004,7 +1023,7 @@ main {
   }
 
   .tabs button {
-    height: 72px;
+    height: var(--header);
     border-top: 0;
     border-bottom: 5px solid transparent;
     padding-top: 5px;
@@ -1095,13 +1114,17 @@ main {
     margin-bottom: 32px;
   }
 
-  /* Nominees: the brief and the pick button stay put beside the nominees. */
+  /* Nominees: the brief and the pick button beside the nominees. */
   .nominees {
     display: grid;
     grid-template-columns: 2fr 3fr;
     grid-template-rows: auto 1fr;
     column-gap: 24px;
     align-items: start;
+  }
+
+  .nominees .list {
+    display: contents;
   }
 
   .nominees ul {

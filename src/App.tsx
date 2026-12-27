@@ -4,7 +4,7 @@ import { TabBar, tabs } from './components'
 import { change, keepSynced, useMembership } from './membership'
 import { resave } from './reminders'
 import { localDay, nextUnheard, type Take } from './progress'
-import { navigate, navigateUp, usePath } from './router'
+import { cameFrom, navigate, navigateUp, usePath } from './router'
 import { Ballot } from './screens/Ballot'
 import { Committee } from './screens/Committee'
 import { Done } from './screens/Done'
@@ -81,7 +81,7 @@ export function App() {
         <Pick
           category={category}
           progress={progress}
-          onBack={() => navigateUp(pick ? `${start}/done` : start)}
+          onBack={() => navigateUp(pick && !cameFrom(start) ? `${start}/done` : start)}
           onPick={(chosen) => {
             change({ picks: { [category.number]: { nominee: chosen, day: pick?.day ?? today } } })
             if (pick) navigateUp(`${start}/done`)
