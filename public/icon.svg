@@ -1,13 +1,61 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#222520" />
-  <g transform="translate(94 88) scale(2.62)">
-    <path d="M44 96C36 74 44 62 58 60L84 74L70 82C62 84 58 88 58 96Z" fill="#c7b27d" />
-    <path d="M52 64C58 48 62 30 60 12L118 62C100 64 82 72 70 82Z" fill="#c7b27d" />
-    <ellipse cx="89" cy="37" rx="39" ry="19" transform="rotate(41 89 37)" fill="#dcd0ac" />
-    <ellipse cx="86" cy="41" rx="15" ry="7" transform="rotate(41 86 41)" fill="#222520" />
-    <path d="M14 92H90V97H14Z" fill="#fff" />
-    <path d="M20 97H84V114H20Z" fill="#c7b27d" />
-    <path d="M10 114H94V124H10Z" fill="#dcd0ac" />
-    <path d="M84 106H102V96" fill="none" stroke="#c7b27d" stroke-width="4" stroke-linecap="round" />
-  </g>
+<rect width="512" height="512" fill="#222520" />
+<g transform="translate(72.6 78.8) scale(2.76)">
+<defs>
+<linearGradient id="horn-gold" x1="0" y1="0" x2="1" y2="0.6">
+<stop offset="0" stop-color="#a8935c" />
+<stop offset="0.5" stop-color="#c7b27d" />
+<stop offset="1" stop-color="#a8935c" />
+</linearGradient>
+<linearGradient id="rainbow">
+<stop offset="0" stop-color="#f0527f" />
+<stop offset="0.25" stop-color="#f7953f" />
+<stop offset="0.45" stop-color="#f5d93f" />
+<stop offset="0.65" stop-color="#4cc27a" />
+<stop offset="0.82" stop-color="#3f9df0" />
+<stop offset="1" stop-color="#9a62e0" />
+</linearGradient>
+<radialGradient id="to-rim" gradientUnits="userSpaceOnUse" cx="82" cy="45" r="46">
+<stop offset="0.2" stop-color="#000" />
+<stop offset="0.85" stop-color="#fff" />
+</radialGradient>
+<mask id="near-rim">
+<rect width="124" height="128" fill="url(#to-rim)" />
+</mask>
+</defs>
+<path d="M60 12C62 33 58 50 48 64C40 75 41 86 43 97H59C58 89 61 84 69 80C84 71 100 65 118 62Z" fill="url(#horn-gold)" />
+<path d="M66 34C66 50 60 60 53 69C47 77 47 86 48 92" fill="none" stroke="url(#rainbow)" stroke-width="4.5" stroke-linecap="round" opacity="0.9" />
+<path d="M82 45L117.7,61.9Q115.5,69.7 105.6,68.0Z" fill="#cdbb87" />
+<path d="M82 45L105.6,68.0Q98.8,72.0 89.1,65.8Z" fill="#dcd0ac" />
+<path d="M82 45L89.1,65.8Q79.5,64.9 72.6,55.9Z" fill="#cdbb87" />
+<path d="M82 45L72.6,55.9Q62.7,50.3 60.5,40.9Z" fill="#dcd0ac" />
+<path d="M82 45L60.5,40.9Q53.0,32.2 56.0,24.8Z" fill="#cdbb87" />
+<path d="M82 45L56.0,24.8Q52.9,15.3 60.3,12.1Z" fill="#dcd0ac" />
+<path d="M82 45L60.3,12.1Q62.5,4.3 72.4,6.0Z" fill="#cdbb87" />
+<path d="M82 45L72.4,6.0Q79.2,2.0 88.9,8.2Z" fill="#dcd0ac" />
+<path d="M82 45L88.9,8.2Q98.5,9.1 105.4,18.1Z" fill="#cdbb87" />
+<path d="M82 45L105.4,18.1Q115.3,23.7 117.5,33.1Z" fill="#dcd0ac" />
+<path d="M82 45L117.5,33.1Q125.0,41.8 122.0,49.2Z" fill="#cdbb87" />
+<path d="M82 45L122.0,49.2Q125.1,58.7 117.7,61.9Z" fill="#dcd0ac" />
+<g mask="url(#near-rim)" opacity="0.95">
+<path d="M82 45L117.7,61.9Q115.5,69.7 105.6,68.0Z" fill="hsl(0 90% 62%)" />
+<path d="M82 45L105.6,68.0Q98.8,72.0 89.1,65.8Z" fill="hsl(30 90% 62%)" />
+<path d="M82 45L89.1,65.8Q79.5,64.9 72.6,55.9Z" fill="hsl(60 90% 62%)" />
+<path d="M82 45L72.6,55.9Q62.7,50.3 60.5,40.9Z" fill="hsl(90 90% 62%)" />
+<path d="M82 45L60.5,40.9Q53.0,32.2 56.0,24.8Z" fill="hsl(120 90% 62%)" />
+<path d="M82 45L56.0,24.8Q52.9,15.3 60.3,12.1Z" fill="hsl(150 90% 62%)" />
+<path d="M82 45L60.3,12.1Q62.5,4.3 72.4,6.0Z" fill="hsl(180 90% 62%)" />
+<path d="M82 45L72.4,6.0Q79.2,2.0 88.9,8.2Z" fill="hsl(210 90% 62%)" />
+<path d="M82 45L88.9,8.2Q98.5,9.1 105.4,18.1Z" fill="hsl(240 90% 62%)" />
+<path d="M82 45L105.4,18.1Q115.3,23.7 117.5,33.1Z" fill="hsl(270 90% 62%)" />
+<path d="M82 45L117.5,33.1Q125.0,41.8 122.0,49.2Z" fill="hsl(300 90% 62%)" />
+<path d="M82 45L122.0,49.2Q125.1,58.7 117.7,61.9Z" fill="hsl(330 90% 62%)" />
+</g>
+<path d="M14 92H90V97H14Z" fill="#fff" />
+<path d="M20 97H84V114H20Z" fill="#c7b27d" />
+<path d="M20 97H84V102H20Z" fill="url(#rainbow)" />
+<path d="M10 114H94V124H10Z" fill="#dcd0ac" />
+<path d="M84 106H102V96" fill="none" stroke="#c7b27d" stroke-width="4" stroke-linecap="round" />
+<ellipse cx="82" cy="45" rx="10" ry="6" transform="rotate(41 82 45)" fill="#222520" />
+</g>
 </svg>
