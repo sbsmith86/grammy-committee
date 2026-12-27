@@ -81,7 +81,7 @@ export function heardCount(progress: Progress, category: Category): number {
  * The unpicked category with the least left to hear. Categories that judge a
  * person come last, because the songs and albums introduce them.
  */
-export function nextMission(progress: Progress): Category | undefined {
+export function nextCategory(progress: Progress): Category | undefined {
   const isPerson = (c: Category) => (c.kind === 'person' ? 1 : 0)
   const heard = (c: Category) => heardCount(progress, c)
   const unheard = (c: Category) => c.nominees.length - heard(c)

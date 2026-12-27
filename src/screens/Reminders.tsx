@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { BackButton, GoButton } from '../components'
 import type { Membership } from '../membership'
-import { nextMission } from '../progress'
-import { missionReminder } from '../reminder'
+import { nextCategory } from '../progress'
+import { categoryReminder } from '../reminder'
 import {
   availability,
   changeSettings,
@@ -16,7 +16,7 @@ import {
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
 const kinds = [
-  { key: 'mission', name: 'Next mission', when: 'On your days' },
+  { key: 'mission', name: 'Next category', when: 'On your days' },
   { key: 'streak', name: 'Streak at risk', when: 'Sunday, if short of the goal' },
   { key: 'last_call', name: 'Last call', when: 'Feb 6, if picks are missing' },
 ] as const
@@ -47,8 +47,8 @@ export function Reminders({ membership: { token, progress }, onBack }: Props) {
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
   const usable = available === 'ready'
-  const next = nextMission(progress)
-  const preview = next && missionReminder(progress, next)
+  const next = nextCategory(progress)
+  const preview = next && categoryReminder(progress, next)
 
   async function attempt(action: Promise<unknown>) {
     setFailed(false)

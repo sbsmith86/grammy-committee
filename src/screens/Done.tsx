@@ -2,7 +2,7 @@ import { categories, labels, type Category } from '../ballot'
 import { BackButton, Faces, GoButton, Stat, VotedText } from '../components'
 import type { Membership } from '../membership'
 import { people, tally } from '../people'
-import { heardCount, nextMission, rank, thisWeek } from '../progress'
+import { heardCount, nextCategory, rank, thisWeek } from '../progress'
 import { navigate } from '../router'
 
 interface Props {
@@ -18,7 +18,7 @@ export function Done({ category, membership, today, onBack }: Props) {
   const picked = Object.keys(progress.picks).length
   const week = thisWeek(progress, today)
   const { name, next: nextRank } = rank(picked)
-  const next = nextMission(progress)
+  const next = nextCategory(progress)
 
   const everyone = people(membership)
   const votes = tally(membership, category.number)
@@ -78,8 +78,8 @@ export function Done({ category, membership, today, onBack }: Props) {
               <strong>{next.name}</strong>
               <strong>{next.nominees.length - heardCount(progress, next)} new</strong>
             </div>
-            <GoButton onClick={() => navigate(`/mission/${next.number}`, { replace: true })}>
-              Next mission
+            <GoButton onClick={() => navigate(`/category/${next.number}`, { replace: true })}>
+              Next category
             </GoButton>
           </>
         ) : (
@@ -87,7 +87,7 @@ export function Done({ category, membership, today, onBack }: Props) {
         )}
         <button
           className="button plain"
-          onClick={() => navigate(`/mission/${category.number}/pick`)}
+          onClick={() => navigate(`/category/${category.number}/pick`)}
         >
           Change my pick
         </button>

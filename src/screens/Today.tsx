@@ -2,7 +2,7 @@ import { categories } from '../ballot'
 import { GoButton, Grammy, Gramophone, Stat, Voters } from '../components'
 import type { Membership } from '../membership'
 import { people } from '../people'
-import { daysToShow, heardCount, nextMission, streak, thisWeek } from '../progress'
+import { daysToShow, heardCount, nextCategory, streak, thisWeek } from '../progress'
 import { navigate } from '../router'
 
 export function Today({ membership, today }: { membership: Membership; today: string }) {
@@ -12,7 +12,7 @@ export function Today({ membership, today }: { membership: Membership; today: st
   const days = daysToShow(today)
   const week = thisWeek(progress, today)
   const weeks = streak(progress, today)
-  const next = nextMission(progress)
+  const next = nextCategory(progress)
   const heard = next ? heardCount(progress, next) : 0
 
   return (
@@ -60,7 +60,7 @@ export function Today({ membership, today }: { membership: Membership; today: st
       {next ? (
         <section className="fill body">
           <div>
-            <p className="eyebrow">Next mission</p>
+            <p className="eyebrow">Up next</p>
             <h1>{next.name}</h1>
           </div>
           <div className="stats">
@@ -74,7 +74,9 @@ export function Today({ membership, today }: { membership: Membership; today: st
             </button>
           )}
           <div className="bottom">
-            <GoButton onClick={() => navigate(`/mission/${next.number}`)}>Start mission</GoButton>
+            <GoButton onClick={() => navigate(`/category/${next.number}`)}>
+              {heard < next.nominees.length ? 'Start listening' : 'Make my pick'}
+            </GoButton>
           </div>
         </section>
       ) : (

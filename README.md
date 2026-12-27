@@ -1,6 +1,6 @@
 # The Grammy Committee
 
-A friends' choice ballot for the 2027 GrAmmY's (February 7, 2027). Each category is a mission: listen to the nominees, give each one a take, then make your pick. You see how the rest of the committee voted in a category once you have voted in it.
+A friends' choice ballot for the 2027 GrAmmY's (February 7, 2027). For each category, listen to the nominees, give each one a take, then make your pick. You see how the rest of the committee voted in a category once you have voted in it.
 
 There is one committee. Anyone with the site's address can join it with a name.
 
@@ -35,7 +35,7 @@ A person turns them on per device, from the bell on Today. On an iPhone that wor
 
 - `src/data/ballot.json`: the 27 categories and 152 nominees, transcribed from the paper ballot.
 - `src/data/artists.json`: where each artist is from, how they sound, and a first song to try.
-- `src/progress.ts`: the rules for missions, goals, streaks and ranks.
+- `src/progress.ts`: the rules for what is next, goals, streaks and ranks.
 - `src/membership.ts`: who you are on this device, and syncing with the committee.
 - `src/reminder.ts`: which reminder goes out on a day, and what it says.
 - `src/reminders.ts`: this device's reminder settings and push subscription.

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-// Screens live in the URL hash (#/mission/10), so the phone's back gesture
+// Screens live in the URL hash (#/category/10), so the phone's back gesture
 // works and any static host can serve the app.
 
 export function currentPath(): string {
