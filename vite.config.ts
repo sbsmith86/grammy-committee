@@ -18,8 +18,8 @@ export default defineConfig({
       },
       manifest: {
         name: 'The Grammy Committee',
-        short_name: "GrAmmY's",
-        description: "Friends' choice ballot for the 2027 GrAmmY's",
+        short_name: 'GrAmmYs',
+        description: "Friends' choice ballot for the 2027 GrAmmYs",
         display: 'standalone',
         background_color: '#222520',
         theme_color: '#ffffff',

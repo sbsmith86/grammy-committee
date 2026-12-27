@@ -24,8 +24,7 @@ export function Today({ membership, today }: { membership: Membership; today: st
             <p>
               {days === 1 ? 'day' : 'days'} to the{' '}
               <span className="show">
-                <Grammy />
-                ’s
+                <Grammy />s
               </span>
             </p>
           </div>
